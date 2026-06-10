@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Clínica Odontológica Premium - Design System</title>
+    
+    <!-- Referências aos arquivos do white-medical (conforme pedido) -->
+    <script src="../white-medical/assets/resource_3fa48481346f.js"></script>
+    <script src="../white-medical/assets/iconify_654a1ef798a3.js"></script>
+    <script src="../white-medical/assets/lucide_latest_2eebd0ebe8c2.js"></script>
+    <link href="../white-medical/assets/css2_19fd9cc6b396.css" rel="stylesheet"/>
+    <link href="../white-medical/assets/css2_86e10c4bcbd4.css" rel="stylesheet"/>
+    
+    <!-- Fontes Premium do projeto de emergência -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // New Color Palette mapped to existing semantic class names
+                        burgundy: '#295fb2', // Primary Blue
+                        wine: '#1d4685', // Dark Blue
+                        rose: '#09c38e', // Secondary Mint Green
+                        beige: '#F8FAFC', // Light Background (off-white for contrast)
+                        charcoal: '#000000', // Black
+                        muted: '#4B5563', // Muted Gray for subtitles
+                        wa: '#25D366'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --gx-1: 6%; --gx-2: 28%; --gx-3: 62%; --gx-4: 94%;
+            --gy-1: 100px; --gy-2: 62vh; --gy-3: 94vh;
+            --grid-color: rgba(0, 0, 0, 0.05);
+            --beam-color: #295fb2; /* Primary Blue */
+        }
+        
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #000000; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; }
+
+        /* Grid lines (from white-medical) */
+        .grid-line-v { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid-color); z-index: 0; }
+        .grid-line-h { position: absolute; left: 0; right: 0; height: 1px; background: var(--grid-color); z-index: 0; }
+
+        /* Markers and Beams (from white-medical) */
+        .marker { position: absolute; width: 5px; height: 5px; background-color: #000000; z-index: 30; opacity: 0; animation: fade-in 0.5s ease-out 1s forwards; }
+        
+        @keyframes fade-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+        @keyframes reveal-up { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+        
+        .animate-reveal { opacity: 0; animation: reveal-up 1.0s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .delay-100 { animation-delay: 0.1s; } .delay-200 { animation-delay: 0.2s; } .delay-300 { animation-delay: 0.3s; } .delay-500 { animation-delay: 0.5s; }
+
+        .scroll-reveal { opacity: 0; transform: translateY(20px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+        @keyframes beam-h { 0% { left: -200px; opacity: 0; } 10%, 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+        @keyframes beam-v { 0% { top: -200px; opacity: 0; } 10%, 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+        .beam-h { position: absolute; height: 1px; width: 200px; background: linear-gradient(90deg, transparent, var(--beam-color), transparent); z-index: 10; opacity: 0; }
+        .beam-v { position: absolute; width: 1px; height: 200px; background: linear-gradient(180deg, transparent, var(--beam-color), transparent); z-index: 10; opacity: 0; }
+
+        /* Premium Dental Components (Inspired by dental-emergenc) */
+        .shadow-soft { box-shadow: 0 14px 44px rgba(0, 0, 0, 0.06); }
+        .shadow-soft-lg { box-shadow: 0 28px 88px rgba(0, 0, 0, 0.1); }
+        .glass { background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        .ring-med { box-shadow: 0 0 0 1px rgba(41, 95, 178, 0.15) inset; }
+        
+        .btn-primary { background: linear-gradient(135deg, var(--beam-color), #1d4685); color: #fff; transition: all 0.3s ease; }
+        .btn-primary:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(41, 95, 178, 0.3); }
+        
+        .hover-lift { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease; }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
+
+        @keyframes storyFloat { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+        .parallax-float { animation: storyFloat 7s ease-in-out infinite; }
+
+        @keyframes pulseWa { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); } 70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        .animate-pulse-wa { animation: pulseWa 2s infinite; }
+
+        .ds-section { padding: 6rem 0; border-bottom: 1px solid rgba(31,41,51,0.05); }
+        .ds-label { font-family: 'Inter', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #6B7280; margin-bottom: 2rem; display: block; font-weight: 600;}
+        .ds-swatch { width: 100%; height: 90px; border-radius: 12px; margin-bottom: 0.75rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        
+        /* Gradient Border */
+        .border-gradient { position: relative; border-radius: 1.5rem; }
+        .border-gradient::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: 1.5rem; background: linear-gradient(135deg, #295fb2, transparent); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    </style>
+</head>
+<body class="selection:bg-burgundy/20 selection:text-burgundy">
+
+<!-- Navbar -->
+<nav class="fixed top-0 left-0 right-0 z-[100] glass border-b border-white/20 px-6 h-16 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-burgundy/10 text-burgundy rounded-lg flex items-center justify-center">
+            <i data-lucide="gem" class="w-4 h-4"></i>
+        </div>
+        <div class="font-semibold font-serif text-charcoal tracking-tight text-xl">Dental Premium <span class="text-muted font-sans font-normal text-sm ml-2 hidden sm:inline">Design System</span></div>
+    </div>
+    <div class="hidden md:flex gap-8 text-xs font-semibold uppercase tracking-wider text-charcoal/70">
+        <a href="#typography" class="hover:text-burgundy transition-colors">Tipografia</a>
+        <a href="#colors" class="hover:text-burgundy transition-colors">Cores</a>
+        <a href="#components" class="hover:text-burgundy transition-colors">Componentes</a>
+        <a href="#icons" class="hover:text-burgundy transition-colors">Ícones & Motion</a>
+    </div>
+</nav>
+
+<!-- 0) Hero Demonstration Fold -->
+<section class="flex flex-col lg:block lg:h-screen z-10 w-full relative pt-16 bg-beige overflow-hidden">
+    <!-- Grid and Beams (from white-medical) -->
+    <div class="fixed inset-0 z-0 pointer-events-none hidden lg:block h-screen">
+        <div class="grid-line-v" style="left: var(--gx-1)"></div>
+        <div class="grid-line-v" style="left: var(--gx-2)">
+            <div class="beam-v" style="animation: beam-v 6s infinite 1s;"></div>
+        </div>
+        <div class="grid-line-v" style="left: var(--gx-3)">
+            <div class="beam-v" style="animation: beam-v 7s infinite 3s;"></div>
+        </div>
+        <div class="grid-line-v" style="left: var(--gx-4)"></div>
+        <div class="grid-line-h" style="top: var(--gy-1)"></div>
+        <div class="grid-line-h" style="top: 35%"></div>
+        <div class="grid-line-h" style="top: 75%"></div>
+    </div>
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-[10%] -right-[10%] w-[600px] h-[600px] bg-rose rounded-full blur-[100px] opacity-70 parallax-float"></div>
+        <div class="absolute -bottom-[20%] -left-[10%] w-[700px] h-[700px] bg-burgundy/10 rounded-full blur-[120px] opacity-60 parallax-float" style="animation-delay: -3s;"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="order-1 flex flex-col lg:py-0 lg:absolute lg:top-0 lg:right-[38%] lg:bottom-[6%] lg:left-[28%] lg:pr-12 lg:pl-12 z-20 pointer-events-none pt-20 pr-12 pb-12 pl-12 relative justify-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 border border-burgundy/10 text-burgundy text-[10px] font-bold uppercase tracking-widest mb-8 animate-reveal mx-auto lg:mx-0 w-max shadow-sm backdrop-blur-sm">
+            <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-burgundy opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-burgundy"></span>
+            </span>
+            Design Premium 2026
+        </div>
+        <h1 class="text-5xl lg:text-[4rem] xl:text-[4.5rem] leading-[1.05] lg:text-left font-serif text-charcoal tracking-tight text-center">
+            <span class="block animate-reveal delay-100">Estética &</span>
+            <span class="block text-burgundy animate-reveal delay-200">
+                Funcionalidade.
+            </span>
+        </h1>
+        <p class="mt-6 text-lg text-muted max-w-md text-center lg:text-left mx-auto lg:mx-0 animate-reveal delay-300 font-light">
+            Um ecossistema visual criado para clínicas odontológicas de alto padrão. 
+            Transmite segurança, sofisticação e cuidado em cada pixel.
+        </p>
+
+        <div class="flex animate-reveal delay-500 lg:justify-start lg:mt-12 pointer-events-auto mt-10 gap-x-6 gap-y-4 items-center justify-center flex-wrap">
+            <button class="btn-primary flex items-center gap-3 px-8 py-4 rounded-xl text-sm font-medium tracking-wide shadow-soft-lg group">
+                Explorar Componentes
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+            <a href="#colors" class="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-wa text-white font-medium shadow-soft animate-pulse-wa hover:brightness-110 transition-all">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span class="text-sm">Falar no WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Right Sidebar / Stats Card -->
+    <div class="relative order-2 w-full p-6 lg:absolute lg:right-[6%] lg:top-[20%] lg:bottom-[20%] lg:w-[28%] lg:p-0 flex flex-col justify-center animate-reveal delay-300 z-20">
+        <!-- Beams (from white-medical) -->
+        <div class="absolute top-[-1px] left-0 right-0 h-[1px] overflow-hidden hidden lg:block">
+            <div class="beam-h" style="animation: beam-h 5s infinite;"></div>
+        </div>
+        
+        <div class="bg-white p-8 rounded-3xl border border-charcoal/5 shadow-soft-lg hover-lift">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-burgundy/10 rounded-2xl flex items-center justify-center text-burgundy">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+                <div class="text-right">
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-muted">Aprovação</p>
+                    <p class="text-3xl font-serif font-bold text-charcoal">99.8%</p>
+                </div>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">Padrão Ouro</h3>
+            <p class="text-sm text-muted leading-relaxed">
+                Nossos componentes são construídos focando na acessibilidade, conversão e um design luxuoso.
+            </p>
+            <div class="mt-6 pt-6 border-t border-charcoal/5 flex items-center justify-between">
+                <div class="flex -space-x-3">
+                    <img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=100&q=80" alt="Doctor 1">
+                    <img class="w-10 h-10 rounded-full border-2 border-white shadow-sm object-cover" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=100&q=80" alt="Doctor 2">
+                    <div class="w-10 h-10 rounded-full border-2 border-white shadow-sm bg-burgundy/10 flex items-center justify-center text-xs font-bold text-burgundy">+15</div>
+                </div>
+                <button class="text-xs font-bold uppercase tracking-widest text-burgundy hover:text-wine transition-colors">
+                    Ver Equipe
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Left Decorative Image -->
+    <div class="relative order-3 hidden lg:flex lg:absolute lg:left-[6%] lg:top-[25%] lg:bottom-[25%] lg:w-[18%] z-20 animate-reveal delay-200">
+        <!-- Beam -->
+        <div class="absolute top-0 bottom-0 left-[-1px] w-[1px] overflow-hidden z-20 hidden lg:block">
+            <div class="beam-v" style="animation: beam-v 4s infinite;"></div>
+        </div>
+        <div class="relative w-full h-full rounded-[2rem] overflow-hidden border-4 border-white shadow-soft-lg group">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80" alt="Dental Care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-wine/60 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+                <p class="text-white font-serif text-lg font-medium">Tecnologia Avançada</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 1) Typography -->
+<section id="typography" class="ds-section relative z-10 bg-white">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <span class="ds-label">01 / Tipografia</span>
+        
+        <div class="mb-12">
+            <p class="text-sm text-muted mb-4">Famílias de Fontes & Estratégia de Carregamento (Google Fonts CDN)</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 bg-beige rounded-2xl border border-charcoal/5">
+                    <h2 class="text-4xl font-serif text-charcoal mb-2">Playfair Display</h2>
+                    <p class="text-sm text-muted font-mono">serif • Títulos, Headings</p>
+                    <p class="mt-6 font-serif text-2xl text-charcoal/80">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj</p>
+                </div>
+                <div class="p-8 bg-beige rounded-2xl border border-charcoal/5">
+                    <h2 class="text-4xl font-sans text-charcoal mb-2">Inter</h2>
+                    <p class="text-sm text-muted font-mono">sans-serif • Corpo, Labels, UI</p>
+                    <p class="mt-6 font-sans text-2xl text-charcoal/80 font-light">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-10">
+            <!-- H1 -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Heading 1</div>
+                <div class="w-full lg:w-1/2">
+                    <h1 class="text-5xl lg:text-7xl font-serif text-charcoal tracking-tight leading-[1.05]">Clínica Premium</h1>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Playfair • 72px • w400 • lh 1.05</div>
+            </div>
+            <!-- H2 -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal delay-100">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Heading 2</div>
+                <div class="w-full lg:w-1/2">
+                    <h2 class="text-4xl lg:text-5xl font-serif text-charcoal tracking-tight">Estética & Sorriso</h2>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Playfair • 48px • w500 • lh 1.1</div>
+            </div>
+            <!-- H3 -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal delay-100">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Heading 3</div>
+                <div class="w-full lg:w-1/2">
+                    <h3 class="text-2xl lg:text-3xl font-serif text-charcoal font-medium">Nossos Tratamentos</h3>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Playfair • 30px • w500 • lh 1.2</div>
+            </div>
+            <!-- H4 -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal delay-100">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Heading 4</div>
+                <div class="w-full lg:w-1/2">
+                    <h4 class="text-xl lg:text-2xl font-serif text-charcoal font-medium">Equipe Especializada</h4>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Playfair • 24px • w500 • lh 1.25</div>
+            </div>
+            <!-- H5 -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal delay-100">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Heading 5</div>
+                <div class="w-full lg:w-1/2">
+                    <h5 class="text-lg lg:text-xl font-serif text-charcoal font-medium">Resultados</h5>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Playfair • 20px • w500 • lh 1.25</div>
+            </div>
+            <!-- H6 -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal delay-100">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Heading 6</div>
+                <div class="w-full lg:w-1/2">
+                    <h6 class="text-base lg:text-lg font-serif text-charcoal font-medium">Garantia</h6>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Playfair • 18px • w500 • lh 1.25</div>
+            </div>
+            <!-- Body Large -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal delay-200">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Body Large (Lead)</div>
+                <div class="w-full lg:w-1/2">
+                    <p class="text-lg text-muted font-light leading-relaxed">
+                        Transforme seu sorriso com tecnologia de ponta e uma equipe de especialistas dedicados a oferecer a melhor experiência.
+                    </p>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Inter • 18px • w300 • lh 1.625</div>
+            </div>
+            <!-- Body Base -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal delay-200">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Body Regular</div>
+                <div class="w-full lg:w-1/2">
+                    <p class="text-base text-charcoal/80 leading-relaxed">
+                        Um ambiente projetado para seu conforto, onde a biossegurança e o rigor técnico andam de mãos dadas com um atendimento acolhedor.
+                    </p>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Inter • 16px • w400 • lh 1.5</div>
+            </div>
+            <!-- Body Small -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-charcoal/5 pb-8 scroll-reveal delay-200">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Body Small (Caption)</div>
+                <div class="w-full lg:w-1/2">
+                    <p class="text-sm text-charcoal/70 leading-relaxed">
+                        *Consulte as condições de parcelamento e opções de convênios na recepção da clínica.
+                    </p>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Inter • 14px • w400 • lh 1.5</div>
+            </div>
+            <!-- Label -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 scroll-reveal delay-200">
+                <div class="w-full lg:w-1/4 text-sm text-muted">Label / Uppercase</div>
+                <div class="w-full lg:w-1/2">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.15em] text-burgundy">Agendar Consulta</p>
+                </div>
+                <div class="w-full lg:w-1/4 text-right font-mono text-xs text-muted">Inter • 11px • w700 • spacing 0.15em</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2) Color System -->
+<section id="colors" class="ds-section relative z-10 bg-white">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <span class="ds-label">02 / Sistema de Cores & Superfícies</span>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-12 scroll-reveal">
+            <!-- Brand Colors -->
+            <div>
+                <div class="ds-swatch bg-burgundy"></div>
+                <div class="text-sm font-semibold text-charcoal">Primary Blue</div>
+                <div class="text-xs font-mono text-muted">Primary • #295FB2<br/>Brand Color</div>
+            </div>
+            <div>
+                <div class="ds-swatch bg-wine"></div>
+                <div class="text-sm font-semibold text-charcoal">Dark Blue</div>
+                <div class="text-xs font-mono text-muted">Deep • #1D4685<br/>Active / Gradients</div>
+            </div>
+            <div>
+                <div class="ds-swatch bg-rose"></div>
+                <div class="text-sm font-semibold text-charcoal">Mint Green</div>
+                <div class="text-xs font-mono text-muted">Accent • #09C38E<br/>Decorative / Highlights</div>
+            </div>
+            <div>
+                <div class="ds-swatch bg-[#FFFFFF] border border-charcoal/10"></div>
+                <div class="text-sm font-semibold text-charcoal">White</div>
+                <div class="text-xs font-mono text-muted">Surfaces • #FFFFFF<br/>Cards / Sections</div>
+            </div>
+            <div>
+                <div class="ds-swatch bg-charcoal"></div>
+                <div class="text-sm font-semibold text-charcoal">Black</div>
+                <div class="text-xs font-mono text-muted">Text • #000000<br/>Headings / Body</div>
+            </div>
+            <div>
+                <div class="ds-swatch bg-wa"></div>
+                <div class="text-sm font-semibold text-charcoal">WhatsApp</div>
+                <div class="text-xs font-mono text-muted">Action • #25D366<br/>Conversion</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-reveal delay-200">
+            <!-- Gradients -->
+            <div>
+                <div class="ds-swatch bg-gradient-to-r from-burgundy to-wine h-24"></div>
+                <div class="text-sm font-semibold text-charcoal">Primary Gradient</div>
+                <div class="text-xs font-mono text-muted">Buttons & Accents</div>
+            </div>
+            <div>
+                <div class="ds-swatch bg-gradient-to-t from-wine/80 to-transparent h-24"></div>
+                <div class="text-sm font-semibold text-charcoal">Image Overlay</div>
+                <div class="text-xs font-mono text-muted">Cards & Heroes</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3) UI Components -->
+<section id="components" class="ds-section relative z-10 bg-white">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <span class="ds-label">03 / Componentes de UI</span>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-16">
+            
+            <!-- Buttons -->
+            <div class="space-y-8 scroll-reveal">
+                <h4 class="text-lg font-serif font-semibold text-charcoal border-b border-charcoal/10 pb-2">Botões e Ações</h4>
+                
+                <div class="flex items-center gap-6">
+                    <button class="btn-primary flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-medium shadow-soft">
+                        Agendar Avaliação
+                    </button>
+                    <span class="text-xs font-mono text-muted">Primary Button</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <button class="flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-burgundy text-burgundy text-sm font-medium hover:bg-rose transition-colors shadow-sm">
+                        Ver Tratamentos
+                    </button>
+                    <span class="text-xs font-mono text-muted">Secondary Outline</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <a href="#" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-wa text-white font-medium shadow-soft animate-pulse-wa hover:brightness-110 transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <span class="text-xs font-mono text-muted">Feedback Pulse CTA</span>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <button class="text-sm font-bold uppercase tracking-wider text-burgundy hover:text-wine transition-colors flex items-center gap-2 group">
+                        Saiba Mais
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <span class="text-xs font-mono text-muted">Text Link Arrow</span>
+                </div>
+            </div>
+
+            <!-- Inputs & Badges -->
+            <div class="space-y-8 scroll-reveal delay-100">
+                <h4 class="text-lg font-serif font-semibold text-charcoal border-b border-charcoal/10 pb-2">Inputs & Indicadores</h4>
+                
+                <div class="space-y-2 max-w-sm">
+                    <label class="text-sm font-medium text-charcoal">Nome Completo</label>
+                    <input type="text" placeholder="Digite seu nome" class="w-full px-4 py-3 rounded-xl border border-charcoal/20 focus:border-burgundy focus:ring-2 focus:ring-burgundy/20 outline-none transition-all bg-beige/50 text-charcoal placeholder-muted text-sm">
+                </div>
+
+                <div class="flex items-center gap-4 pt-4">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-burgundy opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-burgundy"></span>
+                        </span>
+                        Plantão 24h
+                    </div>
+                    <span class="text-xs font-mono text-muted">Status Badge</span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="text-xs font-mono font-medium text-charcoal bg-beige border border-charcoal/10 px-3 py-1.5 rounded-lg shadow-sm">
+                        Tecnologia Invisalign
+                    </div>
+                    <span class="text-xs font-mono text-muted">Tag / Pill</span>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-burgundy/10 text-burgundy rounded-xl flex items-center justify-center shadow-sm">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs font-mono text-muted">Icon Box</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Cards -->
+        <h4 class="text-lg font-serif font-semibold text-charcoal border-b border-charcoal/10 pb-2 mb-8 scroll-reveal">Cards & Modais</h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Service Card (Bento Style) -->
+            <div class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal">
+                <div class="w-14 h-14 bg-burgundy/10 rounded-2xl flex items-center justify-center text-burgundy mb-6 group-hover:scale-110 transition-transform duration-500">
+                    <i data-lucide="smile" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-2xl font-serif text-charcoal mb-3">Lentes de Contato</h3>
+                <p class="text-muted text-sm leading-relaxed mb-6 font-light">
+                    Harmonização do sorriso com facetas ultrafinas em porcelana de alta durabilidade e estética natural.
+                </p>
+                <button class="text-xs font-bold uppercase tracking-wider text-burgundy group-hover:text-wine flex items-center gap-2 transition-colors">
+                    Detalhes <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Image Overlay Card -->
+            <div class="relative rounded-3xl overflow-hidden shadow-soft hover-lift group min-h-[320px] scroll-reveal delay-100">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=600&q=80" alt="Consultório" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-wine/90 via-wine/20 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                    <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white text-[10px] uppercase tracking-widest font-semibold mb-3">
+                        Infraestrutura
+                    </div>
+                    <h3 class="text-2xl font-serif text-white">Ambiente Premium</h3>
+                </div>
+            </div>
+
+            <!-- Review Card -->
+            <div class="bg-beige p-8 rounded-3xl border border-charcoal/5 hover-lift shadow-sm flex flex-col justify-between scroll-reveal delay-200">
+                <div>
+                    <div class="flex gap-1 text-[#F59E0B] mb-6">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-charcoal/80 text-[15px] leading-relaxed mb-6 font-serif italic">
+                        "Atendimento impecável! A clínica parece um spa. O cuidado dos profissionais e a tecnologia me deixaram muito segura e confiante no tratamento."
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 border-t border-charcoal/10 pt-4">
+                    <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center font-bold text-burgundy shadow-sm border border-charcoal/5">
+                        M
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-charcoal text-sm">Mariana Silva</h4>
+                        <p class="text-xs text-muted">Paciente Invisalign</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 4) Icons & Motion -->
+<section id="icons" class="ds-section relative z-10 bg-beige">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-[6%]">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+            
+            <div class="scroll-reveal">
+                <span class="ds-label">04 / Ícones (Lucide)</span>
+                <div class="flex flex-wrap gap-8 text-burgundy">
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center hover-lift cursor-pointer">
+                            <i data-lucide="smile" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-muted">smile</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center hover-lift cursor-pointer">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-muted">gem</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center hover-lift cursor-pointer">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-muted">shield-check</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center hover-lift cursor-pointer">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-muted">clock</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-3">
+                        <div class="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center hover-lift cursor-pointer">
+                            <i data-lucide="phone-call" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-[10px] font-mono text-muted">phone-call</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-reveal delay-100">
+                <span class="ds-label">05 / Motion & Efeitos</span>
+                <div class="space-y-6">
+                    <div class="p-6 bg-white rounded-2xl border border-charcoal/5 flex items-center justify-between shadow-sm">
+                        <div>
+                            <h4 class="font-semibold text-charcoal text-sm">Hover Lift & Shadow</h4>
+                            <p class="text-xs text-muted mt-1 font-mono">.hover-lift .shadow-soft</p>
+                        </div>
+                        <div class="w-16 h-16 bg-rose rounded-xl hover-lift shadow-soft cursor-pointer border border-burgundy/10"></div>
+                    </div>
+                    <div class="p-6 bg-white rounded-2xl border border-charcoal/5 flex items-center justify-between shadow-sm">
+                        <div>
+                            <h4 class="font-semibold text-charcoal text-sm">Scroll Reveal</h4>
+                            <p class="text-xs text-muted mt-1 font-mono">.scroll-reveal .animate-reveal</p>
+                        </div>
+                        <div class="animate-reveal bg-burgundy text-white text-[10px] uppercase tracking-widest px-4 py-2 rounded-lg font-bold">
+                            Recarregue
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white rounded-2xl border border-charcoal/5 relative overflow-hidden flex items-center justify-between shadow-sm">
+                        <div class="relative z-10">
+                            <h4 class="font-semibold text-charcoal text-sm">Parallax & Beams</h4>
+                            <p class="text-xs text-muted mt-1 font-mono">.beam-h .parallax-float</p>
+                        </div>
+                        <div class="absolute inset-0 bg-charcoal/5">
+                            <div class="beam-h" style="animation: beam-h 3s infinite; top: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-16 bg-charcoal text-center border-t border-white/10">
+    <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center mx-auto text-white mb-6 backdrop-blur-sm">
+        <i data-lucide="gem" class="w-6 h-6"></i>
+    </div>
+    <p class="text-white text-sm font-light tracking-wide">Clínica Premium Design System</p>
+    <p class="text-white/40 text-xs mt-2">Criado com elegância, sofisticação e foco em conversão.</p>
+</footer>
+
+<script>
+    // Inicia os ícones do Lucide
+    lucide.createIcons();
+
+    // Scroll Animation Observer (reutilizado do design original)
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+        observer.observe(el);
+    });
+</script>
+</body>
+</html>

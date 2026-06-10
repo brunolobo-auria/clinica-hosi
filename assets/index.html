@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Clínica Hosi - Excelência em Odontologia com Dra. Denise e Fonoaudiologia com Dra. Ione. Atendimento humanizado.">
+    <title>Clínica Hosi | Odontologia & Fonoaudiologia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: '#295fb2',
+                        wine: '#1d4685',
+                        rose: '#09c38e',
+                        beige: '#F8FAFC',
+                        charcoal: '#000000',
+                        muted: '#4B5563',
+                        wa: '#25D366'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --grid-color: rgba(0, 0, 0, 0.04);
+            --beam-color: #295fb2;
+        }
+
+        body {
+            background-color: #F8FAFC;
+        }
+
+        .glass-header {
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(41, 95, 178, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.06);
+        }
+
+        .hero-word,
+        .hero-reveal-el,
+        .hero-image {
+            visibility: hidden;
+        }
+
+        .hero-word {
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #295fb2, #1d4685);
+            color: #fff;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(41, 95, 178, 0.25);
+        }
+
+        .btn-secondary {
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .btn-secondary:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .float-anim {
+            animation: float 8s ease-in-out infinite;
+        }
+
+        /* Parallax & Beams UI System */
+        .grid-line-v {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--grid-color);
+            z-index: 0;
+        }
+
+        .grid-line-h {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--grid-color);
+            z-index: 0;
+        }
+
+        @keyframes beam-h {
+            0% {
+                left: -200px;
+                opacity: 0;
+            }
+
+            10%,
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        @keyframes beam-v {
+            0% {
+                top: -200px;
+                opacity: 0;
+            }
+
+            10%,
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        .beam-h {
+            position: absolute;
+            height: 1px;
+            width: 200px;
+            background: linear-gradient(90deg, transparent, var(--beam-color), transparent);
+            z-index: 10;
+            opacity: 0;
+        }
+
+        .beam-v {
+            position: absolute;
+            width: 1px;
+            height: 200px;
+            background: linear-gradient(180deg, transparent, var(--beam-color), transparent);
+            z-index: 10;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="antialiased overflow-x-hidden selection:bg-burgundy/20 selection:text-burgundy">
+
+    <!-- HEADER PREMIUM -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-header hero-reveal-el">
+        <div class="container mx-auto px-6 max-w-[1400px]">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Nome -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-burgundy/10 rounded-xl flex items-center justify-center text-burgundy">
+                        <i class="ph-fill ph-tooth text-xl"></i>
+                    </div>
+                    <span class="font-serif text-2xl font-semibold text-charcoal tracking-tight">Hosi</span>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#"
+                        class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Especialidades</a>
+                    <a href="#" class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">A
+                        Clínica</a>
+                    <a href="#" class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Dra.
+                        Denise</a>
+                    <a href="#" class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Dra.
+                        Ione</a>
+                </nav>
+
+                <!-- CTA Header -->
+                <div class="flex items-center gap-4">
+                    <button
+                        class="hidden lg:flex text-sm font-medium text-burgundy hover:text-wine transition-colors items-center gap-2">
+                        <i class="ph-bold ph-whatsapp-logo text-lg"></i>
+                        (11) 99999-9999
+                    </button>
+                    <button class="btn-primary px-6 py-2.5 rounded-lg text-sm font-medium shadow-sm">
+                        Agendar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section
+            class="relative min-h-[100svh] flex items-center justify-center pt-32 pb-16 lg:pt-20 lg:pb-0 overflow-hidden">
+
+            <!-- Grid e Beams Premium (Extraído do Design System) -->
+            <div class="fixed inset-0 z-0 pointer-events-none hidden lg:block h-screen opacity-70">
+                <div class="grid-line-v" style="left: 10%"></div>
+                <div class="grid-line-v" style="left: 35%">
+                    <div class="beam-v" style="animation: beam-v 6s infinite 1s;"></div>
+                </div>
+                <div class="grid-line-v" style="left: 65%">
+                    <div class="beam-v" style="animation: beam-v 7s infinite 3s;"></div>
+                </div>
+                <div class="grid-line-v" style="left: 90%"></div>
+                <div class="grid-line-h" style="top: 20%"></div>
+                <div class="grid-line-h" style="top: 55%">
+                    <div class="beam-h" style="animation: beam-h 5s infinite;"></div>
+                </div>
+                <div class="grid-line-h" style="top: 85%"></div>
+            </div>
+
+            <!-- Background Orbs -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+                <div
+                    class="absolute -top-[10%] -right-[10%] w-[600px] h-[600px] bg-burgundy/10 rounded-full blur-[100px] opacity-70">
+                </div>
+                <div
+                    class="absolute -bottom-[20%] -left-[10%] w-[700px] h-[700px] bg-wine/5 rounded-full blur-[120px] opacity-60">
+                </div>
+            </div>
+
+            <div class="container mx-auto px-6 relative z-10 max-w-[1400px]">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                    <!-- LADO ESQUERDO: CONTEÚDO -->
+                    <div class="lg:col-span-6 flex flex-col justify-center text-center lg:text-left z-20">
+
+                        <!-- Status Badge (Modelo exato do Design System com ping) -->
+                        <div
+                            class="hero-reveal-el inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm mb-6 mx-auto lg:mx-0 w-max backdrop-blur-md">
+                            <span class="relative flex h-2 w-2">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-burgundy opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-burgundy"></span>
+                            </span>
+                            Odontologia & Fonoaudiologia
+                        </div>
+
+                        <!-- Título (Fonte Preta, Palavras Marcadas em Azul) -->
+                        <h1
+                            class="font-serif text-[2.75rem] md:text-6xl xl:text-[3.5rem] text-charcoal leading-[1.05] tracking-tight mb-6">
+                            <span class="block mb-2 lg:mb-4">
+                                <span class="hero-word">Harmonizando</span>
+                                <span class="hero-word">seu</span>
+                                <span class="hero-word text-burgundy font-medium">sorriso</span>
+                            </span>
+                            <span class="block">
+                                <span class="hero-word">e</span>
+                                <span class="hero-word">dando</span>
+                                <span class="hero-word">vida</span>
+                                <span class="hero-word">à</span>
+                                <span class="hero-word text-burgundy font-medium">sua</span>
+                                <span class="hero-word text-burgundy font-medium">voz.</span>
+                            </span>
+                        </h1>
+
+                        <p
+                            class="hero-reveal-el mt-2 text-lg md:text-xl text-muted max-w-lg leading-relaxed font-light mb-10 mx-auto lg:mx-0">
+                            Na Clínica Hosi, unimos a excelência técnica da Dra. Denise e o cuidado especializado da
+                            Dra. Ione para um atendimento <strong>humanizado</strong>, acolhedor e transformador.
+                        </p>
+
+                        <div
+                            class="hero-reveal-el flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                            <div class="relative w-full sm:w-auto inline-flex group transition-all duration-400 hover:-translate-y-[2px] hover:shadow-[0_15px_30px_rgba(41,95,178,0.25)] rounded-xl bg-wine/50 shadow-soft-lg cursor-pointer">
+                                <!-- Animação do raio (Beam) rodando pela borda -->
+                                <div class="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
+                                    <div class="absolute inset-[-100%] bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0%,rgba(255,255,255,0.9)_15%,transparent_30%)] animate-[spin_2.5s_linear_infinite]"></div>
+                                </div>
+                                <!-- Botão real com 1.5px menor para revelar a borda giratória -->
+                                <button class="relative flex-grow flex items-center justify-center gap-3 px-8 py-4 m-[1.5px] rounded-[10.5px] text-[15px] font-medium text-white bg-gradient-to-br from-burgundy to-wine z-10">
+                                    Agende sua Avaliação
+                                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                            </div>
+                            <button
+                                class="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-charcoal/10 text-charcoal text-[15px] font-medium bg-white/50 backdrop-blur-sm">
+                                Conheça a Equipe
+                            </button>
+                        </div>
+
+                        <div
+                            class="hero-reveal-el flex flex-col sm:flex-row items-center gap-6 mt-10 pt-8 border-t border-charcoal/5 justify-center lg:justify-start">
+                            <div class="flex -space-x-3">
+                                <img class="w-10 h-10 rounded-full border-2 border-beige shadow-sm object-cover"
+                                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                                    alt="Paciente" loading="lazy">
+                                <img class="w-10 h-10 rounded-full border-2 border-beige shadow-sm object-cover"
+                                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80"
+                                    alt="Paciente" loading="lazy">
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-beige shadow-sm bg-burgundy flex items-center justify-center text-xs font-bold text-white">
+                                    +1k</div>
+                            </div>
+                            <div class="text-center sm:text-left">
+                                <div class="flex gap-1 text-[#F59E0B] justify-center sm:justify-start">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="text-xs text-muted font-medium mt-1 uppercase tracking-wider">Vidas
+                                    Transformadas</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- LADO DIREITO: IMAGEM DENTRO DO CÍRCULO -->
+                    <div
+                        class="lg:col-span-6 relative mt-16 lg:mt-0 h-[450px] sm:h-[550px] lg:h-[650px] w-full flex items-center justify-center">
+
+                        <!-- Círculos Parallax decorativos de fundo (Com wrapper para não bugar a animação) -->
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 flex items-center justify-center pointer-events-none">
+                            <div class="absolute w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] lg:w-[580px] lg:h-[580px] rounded-full border border-burgundy/10 float-anim"
+                                style="animation-delay: -2s;"></div>
+                            <div
+                                class="absolute w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] lg:w-[620px] lg:h-[620px] rounded-full border border-burgundy/5 float-anim">
+                            </div>
+                        </div>
+
+                        <!-- Container Panorâmico Arredondado com Overflow Hidden -->
+                        <div
+                            class="relative w-[320px] h-[260px] sm:w-[460px] sm:h-[360px] lg:w-[560px] lg:h-[420px] rounded-[2rem] md:rounded-[3rem] overflow-hidden flex items-end justify-center bg-gradient-to-tr from-burgundy/5 to-transparent hero-image shadow-2xl z-10 border border-white/50">
+                            <!-- [COMENTÁRIO]: Imagem dupla agora perfeitamente encaixada na base da moldura -->
+                            <img src="images/denise-ione-dupla.png" alt="Dra. Denise e Dra. Ione"
+                                class="w-full h-auto object-contain object-bottom translate-y-[2%]"
+                                loading="lazy">
+                        </div>
+
+                        <!-- Card Flutuante Dra. Denise -->
+                        <div class="hero-image absolute top-[10%] right-[-10px] md:right-8 z-30 glass-card px-4 py-3 rounded-2xl flex items-center gap-3 shadow-xl float-anim"
+                            style="animation-delay: -1s;">
+                            <div
+                                class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-burgundy shadow-sm">
+                                <i class="ph-fill ph-tooth text-lg"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-charcoal font-bold text-sm leading-tight">Dra. Denise</p>
+                                <p class="text-[10px] text-muted uppercase tracking-widest font-semibold">Odontologia
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card Flutuante Dra. Ione -->
+                        <div class="hero-image absolute bottom-[10%] left-[-10px] md:left-8 z-30 glass-card px-4 py-3 rounded-2xl flex items-center gap-3 shadow-xl float-anim"
+                            style="animation-delay: -3s;">
+                            <div
+                                class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-burgundy shadow-sm">
+                                <i class="ph-fill ph-waves text-lg"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-charcoal font-bold text-sm leading-tight">Dra. Ione</p>
+                                <p class="text-[10px] text-muted uppercase tracking-widest font-semibold">Fonoaudiologia
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SCRIPTS GSAP & ANIMAÇÕES (Aceleradas) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.set(".hero-word, .hero-reveal-el, .hero-image", { visibility: "visible" });
+
+            const tl = gsap.timeline();
+
+            tl.fromTo(".hero-word",
+                { y: 30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.6, stagger: 0.04, ease: "power2.out" }
+            );
+
+            tl.fromTo(".hero-reveal-el",
+                { y: 20, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power2.out" },
+                "-=0.4"
+            );
+
+            tl.fromTo(".hero-image",
+                { y: 40, opacity: 0, scale: 0.98 },
+                { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.1, ease: "power2.out" },
+                "-=0.6"
+            );
+
+            // Mouse Parallax
+            const heroSection = document.querySelector('section');
+            const parallaxItems = document.querySelectorAll('.hero-image');
+
+            if (window.innerWidth > 768) {
+                heroSection.addEventListener('mousemove', (e) => {
+                    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+                    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+                    parallaxItems.forEach((item, index) => {
+                        const depth = index % 2 === 0 ? 10 : 20;
+                        gsap.to(item, {
+                            x: x * depth,
+                            y: y * depth,
+                            duration: 1,
+                            ease: "power2.out",
+                            overwrite: "auto"
+                        });
+                    });
+                });
+
+                heroSection.addEventListener('mouseleave', () => {
+                    gsap.to(parallaxItems, {
+                        x: 0,
+                        y: 0,
+                        duration: 1,
+                        ease: "power2.out"
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
