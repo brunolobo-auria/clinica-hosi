@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
@@ -94,6 +94,13 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
         }
 
+        .hover-lift { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease; }
+        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
+
+        /* Gradient Border */
+        .border-gradient { position: relative; border-radius: 1.5rem; }
+        .border-gradient::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: 1.5rem; background: linear-gradient(135deg, #295fb2, transparent); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+
         @keyframes float {
             0% {
                 transform: translateY(0px);
@@ -110,6 +117,30 @@
 
         .float-anim {
             animation: float 8s ease-in-out infinite;
+        }
+
+        /* Animações de Scroll */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
         }
 
         /* Parallax & Beams UI System */
@@ -201,11 +232,12 @@
 
                 <!-- Navigation Desktop -->
                 <nav class="hidden md:flex items-center gap-8">
-                    <a href="#"
+                    <a href="#dra-denise"
                         class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Especialidades</a>
                     <a href="#" class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">A
                         Clínica</a>
-                    <a href="#" class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Dra.
+                    <a href="#dra-denise"
+                        class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Dra.
                         Denise</a>
                     <a href="#" class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Dra.
                         Ione</a>
@@ -263,7 +295,7 @@
                     <!-- LADO ESQUERDO: CONTEÚDO -->
                     <div class="lg:col-span-6 flex flex-col justify-center text-center lg:text-left z-20">
 
-                        <!-- Status Badge (Modelo exato do Design System com ping) -->
+                        <!-- Status Badge -->
                         <div
                             class="hero-reveal-el inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm mb-6 mx-auto lg:mx-0 w-max backdrop-blur-md">
                             <span class="relative flex h-2 w-2">
@@ -300,15 +332,20 @@
 
                         <div
                             class="hero-reveal-el flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                            <div class="relative w-full sm:w-auto inline-flex group transition-all duration-400 hover:-translate-y-[2px] hover:shadow-[0_15px_30px_rgba(41,95,178,0.25)] rounded-xl bg-wine/50 shadow-soft-lg cursor-pointer">
+                            <div
+                                class="relative w-full sm:w-auto inline-flex group transition-all duration-400 hover:-translate-y-[2px] hover:shadow-[0_15px_30px_rgba(41,95,178,0.25)] rounded-xl bg-wine/50 shadow-soft-lg cursor-pointer">
                                 <!-- Animação do raio (Beam) rodando pela borda -->
                                 <div class="absolute inset-0 overflow-hidden rounded-xl pointer-events-none">
-                                    <div class="absolute inset-[-100%] bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0%,rgba(255,255,255,0.9)_15%,transparent_30%)] animate-[spin_2.5s_linear_infinite]"></div>
+                                    <div
+                                        class="absolute inset-[-100%] bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0%,rgba(255,255,255,0.9)_15%,transparent_30%)] animate-[spin_2.5s_linear_infinite]">
+                                    </div>
                                 </div>
                                 <!-- Botão real com 1.5px menor para revelar a borda giratória -->
-                                <button class="relative flex-grow flex items-center justify-center gap-3 px-8 py-4 m-[1.5px] rounded-[10.5px] text-[15px] font-medium text-white bg-gradient-to-br from-burgundy to-wine z-10">
+                                <button
+                                    class="relative flex-grow flex items-center justify-center gap-3 px-8 py-4 m-[1.5px] rounded-[10.5px] text-[15px] font-medium text-white bg-gradient-to-br from-burgundy to-wine z-10">
                                     Agende sua Avaliação
-                                    <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                    <i
+                                        class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
                                 </button>
                             </div>
                             <button
@@ -349,7 +386,7 @@
                     <div
                         class="lg:col-span-6 relative mt-16 lg:mt-0 h-[450px] sm:h-[550px] lg:h-[650px] w-full flex items-center justify-center">
 
-                        <!-- Círculos Parallax decorativos de fundo (Com wrapper para não bugar a animação) -->
+                        <!-- Círculos Parallax decorativos de fundo -->
                         <div
                             class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 flex items-center justify-center pointer-events-none">
                             <div class="absolute w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] lg:w-[580px] lg:h-[580px] rounded-full border border-burgundy/10 float-anim"
@@ -362,10 +399,8 @@
                         <!-- Container Panorâmico Arredondado com Overflow Hidden -->
                         <div
                             class="relative w-[320px] h-[260px] sm:w-[460px] sm:h-[360px] lg:w-[560px] lg:h-[420px] rounded-[2rem] md:rounded-[3rem] overflow-hidden flex items-end justify-center bg-gradient-to-tr from-burgundy/5 to-transparent hero-image shadow-2xl z-10 border border-white/50">
-                            <!-- [COMENTÁRIO]: Imagem dupla agora perfeitamente encaixada na base da moldura -->
                             <img src="images/denise-ione-dupla.png" alt="Dra. Denise e Dra. Ione"
-                                class="w-full h-auto object-contain object-bottom translate-y-[2%]"
-                                loading="lazy">
+                                class="w-full h-auto object-contain object-bottom translate-y-[2%]" loading="lazy">
                         </div>
 
                         <!-- Card Flutuante Dra. Denise -->
@@ -401,6 +436,142 @@
                 </div>
             </div>
         </section>
+
+        <!-- SEÇÃO ESPECIALIDADES: DRA. DENISE -->
+        <section id="dra-denise"
+            class="relative py-24 lg:py-32 bg-white z-10 overflow-hidden border-t border-charcoal/5">
+            
+            <!-- Grid e Beams Premium (Design System) -->
+            <div class="absolute inset-0 z-0 pointer-events-none opacity-40">
+                <div class="grid-line-v" style="left: 15%"></div>
+                <div class="grid-line-v" style="left: 50%">
+                    <div class="beam-v" style="animation: beam-v 6s infinite 2s;"></div>
+                </div>
+                <div class="grid-line-v" style="left: 85%"></div>
+                <div class="grid-line-h" style="top: 30%">
+                    <div class="beam-h" style="animation: beam-h 7s infinite 1s;"></div>
+                </div>
+                <div class="grid-line-h" style="top: 70%"></div>
+            </div>
+
+            <!-- Background element -->
+            <div
+                class="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-burgundy/5 rounded-full blur-[100px] pointer-events-none">
+            </div>
+
+            <div class="container mx-auto px-6 max-w-[1400px] relative z-10">
+                <div class="flex flex-col lg:flex-row gap-16 lg:gap-8 items-center lg:items-start">
+
+                    <!-- Text Intro -->
+                    <div class="lg:w-1/3 lg:sticky lg:top-32 scroll-reveal">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm mb-6">
+                            Odontologia Premium
+                        </div>
+                        <h2 class="text-4xl lg:text-5xl font-serif text-charcoal tracking-tight mb-6 leading-[1.1]">
+                            Arte & Ciência <br><span class="text-burgundy">do Sorriso</span>
+                        </h2>
+                        <p class="text-lg text-muted font-light leading-relaxed mb-10">
+                            A Dra. Denise utiliza as mais avançadas tecnologias para devolver a saúde e estética do seu
+                            sorriso, com protocolos minimamente invasivos e um olhar clínico minucioso.
+                        </p>
+
+                        <!-- Mini Perfil / Doctor intro -->
+                        <div
+                            class="flex items-center gap-4 p-4 bg-beige rounded-2xl border border-charcoal/5 shadow-soft w-max">
+                            <img class="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm"
+                                src="./images/denise-perfil.png" alt="Dra. Denise" loading="lazy">
+                            <div>
+                                <p class="text-charcoal font-bold text-sm leading-tight">Dra. Denise</p>
+                                <p class="text-[10px] text-muted uppercase tracking-widest font-semibold mt-1">
+                                    Especialista / CRO 12345</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cards de Serviços -->
+                    <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6 w-full pt-4 lg:pt-0">
+
+                        <!-- Card 1 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal delay-100 relative">
+                            <div
+                                class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-burgundy mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm border border-charcoal/5">
+                                <i class="ph-fill ph-tooth text-3xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif text-charcoal mb-3">Lentes de Contato</h3>
+                            <p class="text-muted text-sm leading-relaxed mb-6 font-light">
+                                Harmonização do sorriso com facetas ultrafinas em porcelana de alta durabilidade e
+                                estética incrivelmente natural.
+                            </p>
+                            <button
+                                class="text-xs font-bold uppercase tracking-wider text-burgundy group-hover:text-wine flex items-center gap-2 transition-colors">
+                                Detalhes <i
+                                    class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient md:mt-12 scroll-reveal delay-200 relative">
+                            <div
+                                class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-burgundy mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm border border-charcoal/5">
+                                <i class="ph-fill ph-bandaids text-3xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif text-charcoal mb-3">Implantes Guiados</h3>
+                            <p class="text-muted text-sm leading-relaxed mb-6 font-light">
+                                Restauração completa da mastigação e estética com cirurgias precisas e menos invasivas,
+                                guiadas por tecnologia 3D.
+                            </p>
+                            <button
+                                class="text-xs font-bold uppercase tracking-wider text-burgundy group-hover:text-wine flex items-center gap-2 transition-colors">
+                                Detalhes <i
+                                    class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal delay-100 relative">
+                            <div
+                                class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-burgundy mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm border border-charcoal/5">
+                                <i class="ph-fill ph-magic-wand text-3xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif text-charcoal mb-3">Harmonização Orofacial</h3>
+                            <p class="text-muted text-sm leading-relaxed mb-6 font-light">
+                                Tratamentos com toxina botulínica e preenchedores para equilibrar proporções,
+                                rejuvenescer a face e valorizar seus traços.
+                            </p>
+                            <button
+                                class="text-xs font-bold uppercase tracking-wider text-burgundy group-hover:text-wine flex items-center gap-2 transition-colors">
+                                Detalhes <i
+                                    class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div
+                            class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient md:mt-12 scroll-reveal delay-200 relative">
+                            <div
+                                class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-burgundy mb-6 group-hover:scale-110 transition-transform duration-500 shadow-sm border border-charcoal/5">
+                                <i class="ph-fill ph-sparkle text-3xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif text-charcoal mb-3">Ortodontia Invisível</h3>
+                            <p class="text-muted text-sm leading-relaxed mb-6 font-light">
+                                Alinhamento perfeito dos dentes com alinhadores transparentes de última geração, muito
+                                mais rápidos e discretos.
+                            </p>
+                            <button
+                                class="text-xs font-bold uppercase tracking-wider text-burgundy group-hover:text-wine flex items-center gap-2 transition-colors">
+                                Detalhes <i
+                                    class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- SCRIPTS GSAP & ANIMAÇÕES (Aceleradas) -->
@@ -431,6 +602,22 @@
             // Mouse Parallax
             const heroSection = document.querySelector('section');
             const parallaxItems = document.querySelectorAll('.hero-image');
+
+            // Scroll Reveal Observer
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
 
             if (window.innerWidth > 768) {
                 heroSection.addEventListener('mousemove', (e) => {
