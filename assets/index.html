@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Clínica Hosi - Excelência em Odontologia com Dra. Denise e Fonoaudiologia com Dra. Ione. Atendimento humanizado.">
+        content="Clínica Hosi - Excelência em Odontologia com Denise e Fonoaudiologia com Ione. Atendimento humanizado.">
     <title>Clínica Hosi | Odontologia & Fonoaudiologia</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,12 +94,33 @@
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
         }
 
-        .hover-lift { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease; }
-        .hover-lift:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
+        .hover-lift {
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
 
         /* Gradient Border */
-        .border-gradient { position: relative; border-radius: 1.5rem; }
-        .border-gradient::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: 1.5rem; background: linear-gradient(135deg, #295fb2, transparent); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+        .border-gradient {
+            position: relative;
+            border-radius: 1.5rem;
+        }
+
+        .border-gradient::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, #295fb2, transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
 
         @keyframes float {
             0% {
@@ -117,6 +138,24 @@
 
         .float-anim {
             animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes pulseWa {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .animate-pulse-wa {
+            animation: pulseWa 2s infinite;
         }
 
         /* Animações de Scroll */
@@ -224,33 +263,37 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo / Nome -->
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-burgundy/10 rounded-xl flex items-center justify-center text-burgundy">
-                        <i class="ph-fill ph-tooth text-xl"></i>
-                    </div>
-                    <span class="font-serif text-2xl font-semibold text-charcoal tracking-tight">Hosi</span>
+                    <img src="./images/HOSI_Forma.png" alt="Hosi Logo" class="w-10 h-10 object-contain">
+                    <span class="font-serif text-2xl font-semibold text-charcoal tracking-tight">HOSI</span>
                 </div>
 
                 <!-- Navigation Desktop -->
                 <nav class="hidden md:flex items-center gap-8">
                     <a href="#dra-denise"
                         class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Especialidades</a>
-                    <a href="#a-clinica" class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">A
+                    <a href="#a-clinica"
+                        class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">A
                         Clínica</a>
                     <a href="#depoimentos"
                         class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Depoimentos</a>
-                    <a href="#duvidas" class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Dúvidas</a>
+                    <a href="#duvidas"
+                        class="text-sm font-medium text-charcoal hover:text-burgundy transition-colors">Dúvidas</a>
                 </nav>
 
                 <!-- CTA Header -->
                 <div class="flex items-center gap-4">
-                    <button
-                        class="hidden lg:flex text-sm font-medium text-burgundy hover:text-wine transition-colors items-center gap-2">
-                        <i class="ph-bold ph-whatsapp-logo text-lg"></i>
-                        (11) 99999-9999
-                    </button>
-                    <button class="btn-primary px-6 py-2.5 rounded-lg text-sm font-medium shadow-sm">
-                        Agendar
-                    </button>
+                    <a href="https://wa.me/+5511976977145" target="_blank">
+                        <button
+                            class="hidden lg:flex text-sm font-medium text-burgundy hover:text-wine transition-colors items-center gap-2">
+                            <i class="ph-bold ph-whatsapp-logo text-lg"></i>
+                            (11) 97697-7145
+                        </button>
+                    </a>
+                    <a href="https://wa.me/+5511976977145" target="_blank">
+                        <button class="btn-primary px-6 py-2.5 rounded-lg text-sm font-medium shadow-sm">
+                            Agendar
+                        </button>
+                    </a>
                 </div>
             </div>
         </div>
@@ -324,8 +367,8 @@
 
                         <p
                             class="hero-reveal-el mt-2 text-lg md:text-xl text-muted max-w-lg leading-relaxed font-light mb-10 mx-auto lg:mx-0">
-                            Na Clínica Hosi, unimos a excelência técnica da Dra. Denise e o cuidado especializado da
-                            Dra. Ione para um atendimento <strong>humanizado</strong>, acolhedor e transformador.
+                            Na Clínica Hosi, unimos a excelência técnica da Denise e o cuidado especializado da Ione
+                            para um atendimento <strong>humanizado</strong>, acolhedor e transformador.
                         </p>
 
                         <div
@@ -339,17 +382,21 @@
                                     </div>
                                 </div>
                                 <!-- Botão real com 1.5px menor para revelar a borda giratória -->
-                                <button
-                                    class="relative flex-grow flex items-center justify-center gap-3 px-8 py-4 m-[1.5px] rounded-[10.5px] text-[15px] font-medium text-white bg-gradient-to-br from-burgundy to-wine z-10">
-                                    Agende sua Avaliação
-                                    <i
-                                        class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                                </button>
+                                <a href="https://wa.me/+5511976977145" target="_blank">
+                                    <button
+                                        class="relative flex-grow flex items-center justify-center gap-3 px-8 py-4 m-[1.5px] rounded-[10.5px] text-[15px] font-medium text-white bg-gradient-to-br from-burgundy to-wine z-10">
+                                        Agende sua Avaliação
+                                        <i
+                                            class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                    </button>
+                                </a>
                             </div>
-                            <button
-                                class="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-charcoal/10 text-charcoal text-[15px] font-medium bg-white/50 backdrop-blur-sm">
-                                Conheça a Equipe
-                            </button>
+                            <a href="#dra-denise">
+                                <button
+                                    class="btn-secondary w-full sm:w-auto flex items-center justify-center gap-2 px-8 py-4 rounded-xl border border-charcoal/10 text-charcoal text-[15px] font-medium bg-white/50 backdrop-blur-sm">
+                                    Conheça a Equipe
+                                </button>
+                            </a>
                         </div>
 
                         <div
@@ -397,11 +444,11 @@
                         <!-- Container Panorâmico Arredondado com Overflow Hidden -->
                         <div
                             class="relative w-[320px] h-[260px] sm:w-[460px] sm:h-[360px] lg:w-[560px] lg:h-[420px] rounded-[2rem] md:rounded-[3rem] overflow-hidden flex items-end justify-center bg-gradient-to-tr from-burgundy/5 to-transparent hero-image shadow-2xl z-10 border border-white/50">
-                            <img src="images/denise-ione-dupla.png" alt="Dra. Denise e Dra. Ione"
+                            <img src="images/denise-ione-dupla.png" alt="Denise e Ione"
                                 class="w-full h-auto object-contain object-bottom translate-y-[2%]" loading="lazy">
                         </div>
 
-                        <!-- Card Flutuante Dra. Denise -->
+                        <!-- Card Flutuante Denise -->
                         <div class="hero-image absolute top-[10%] right-[-10px] md:right-8 z-30 glass-card px-4 py-3 rounded-2xl flex items-center gap-3 shadow-xl float-anim"
                             style="animation-delay: -1s;">
                             <div
@@ -409,13 +456,13 @@
                                 <i class="ph-fill ph-tooth text-lg"></i>
                             </div>
                             <div class="text-left">
-                                <p class="text-charcoal font-bold text-sm leading-tight">Dra. Denise</p>
+                                <p class="text-charcoal font-bold text-sm leading-tight">Denise</p>
                                 <p class="text-[10px] text-muted uppercase tracking-widest font-semibold">Odontologia
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Card Flutuante Dra. Ione -->
+                        <!-- Card Flutuante Ione -->
                         <div class="hero-image absolute bottom-[10%] left-[-10px] md:left-8 z-30 glass-card px-4 py-3 rounded-2xl flex items-center gap-3 shadow-xl float-anim"
                             style="animation-delay: -3s;">
                             <div
@@ -423,7 +470,7 @@
                                 <i class="ph-fill ph-waves text-lg"></i>
                             </div>
                             <div class="text-left">
-                                <p class="text-charcoal font-bold text-sm leading-tight">Dra. Ione</p>
+                                <p class="text-charcoal font-bold text-sm leading-tight">Ione</p>
                                 <p class="text-[10px] text-muted uppercase tracking-widest font-semibold">Fonoaudiologia
                                 </p>
                             </div>
@@ -435,10 +482,10 @@
             </div>
         </section>
 
-        <!-- SEÇÃO ESPECIALIDADES: DRA. DENISE -->
+        <!-- SEÇÃO ESPECIALIDADES: DENISE -->
         <section id="dra-denise"
             class="relative py-24 lg:py-32 bg-white z-10 overflow-hidden border-t border-charcoal/5">
-            
+
             <!-- Grid e Beams Premium (Design System) -->
             <div class="absolute inset-0 z-0 pointer-events-none opacity-40">
                 <div class="grid-line-v" style="left: 15%"></div>
@@ -470,7 +517,7 @@
                             Arte & Ciência <br><span class="text-burgundy">do Sorriso</span>
                         </h2>
                         <p class="text-lg text-muted font-light leading-relaxed mb-10">
-                            A Dra. Denise utiliza as mais avançadas tecnologias para devolver a saúde e estética do seu
+                            A Denise utiliza as mais avançadas tecnologias para devolver a saúde e estética do seu
                             sorriso, com protocolos minimamente invasivos e um olhar clínico minucioso.
                         </p>
 
@@ -478,9 +525,9 @@
                         <div
                             class="flex items-center gap-4 p-4 bg-beige rounded-2xl border border-charcoal/5 shadow-soft w-max">
                             <img class="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm"
-                                src="./images/denise-perfil.png" alt="Dra. Denise" loading="lazy">
+                                src="./images/denise-perfil.png" alt="Denise" loading="lazy">
                             <div>
-                                <p class="text-charcoal font-bold text-sm leading-tight">Dra. Denise</p>
+                                <p class="text-charcoal font-bold text-sm leading-tight">Denise</p>
                                 <p class="text-[10px] text-muted uppercase tracking-widest font-semibold mt-1">
                                     Especialista / CRO 12345</p>
                             </div>
@@ -571,10 +618,9 @@
             </div>
         </section>
 
-        <!-- SEÇÃO ESPECIALIDADES: DRA. IONE -->
-        <section id="dra-ione"
-            class="relative py-24 lg:py-32 bg-beige z-10 overflow-hidden border-t border-charcoal/5">
-            
+        <!-- SEÇÃO ESPECIALIDADES: IONE -->
+        <section id="dra-ione" class="relative py-24 lg:py-32 bg-beige z-10 overflow-hidden border-t border-charcoal/5">
+
             <!-- Grid e Beams Premium (Design System) -->
             <div class="absolute inset-0 z-0 pointer-events-none opacity-40">
                 <div class="grid-line-v" style="left: 25%"></div>
@@ -595,7 +641,7 @@
 
             <div class="container mx-auto px-6 max-w-[1400px] relative z-10">
                 <div class="flex flex-col lg:flex-row gap-16 lg:gap-8 items-center lg:items-start">
-                    
+
                     <!-- Text Intro (Right side for alternating layout) -->
                     <div class="lg:w-1/3 lg:order-2 lg:sticky lg:top-32 scroll-reveal">
                         <div
@@ -606,16 +652,17 @@
                             Comunicação <br><span class="text-rose">& Deglutição</span>
                         </h2>
                         <p class="text-lg text-muted font-light leading-relaxed mb-10">
-                            A Dra. Ione oferece um cuidado humanizado e preciso para reabilitação e aprimoramento das funções orofaciais, fala, voz e audição, garantindo mais qualidade de vida.
+                            A Ione oferece um cuidado humanizado e preciso para reabilitação e aprimoramento das
+                            funções orofaciais, fala, voz e audição, garantindo mais qualidade de vida.
                         </p>
-                        
+
                         <!-- Mini Perfil / Doctor intro -->
                         <div
                             class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-charcoal/5 shadow-soft w-max">
                             <img class="w-14 h-14 rounded-full object-cover border-2 border-beige shadow-sm"
-                                src="./images/ione-perfil.png" alt="Dra. Ione" loading="lazy">
+                                src="./images/ione-perfil.png" alt="Ione" loading="lazy">
                             <div>
-                                <p class="text-charcoal font-bold text-sm leading-tight">Dra. Ione</p>
+                                <p class="text-charcoal font-bold text-sm leading-tight">Ione</p>
                                 <p class="text-[10px] text-muted uppercase tracking-widest font-semibold mt-1">
                                     Especialista / CRFa 54321</p>
                             </div>
@@ -634,7 +681,8 @@
                             </div>
                             <h3 class="text-2xl font-serif text-charcoal mb-3">Terapia da Voz</h3>
                             <p class="text-muted text-sm leading-relaxed mb-6 font-light">
-                                Prevenção e tratamento de distúrbios vocais para profissionais da voz e pacientes com rouquidão ou cansaço ao falar.
+                                Prevenção e tratamento de distúrbios vocais para profissionais da voz e pacientes com
+                                rouquidão ou cansaço ao falar.
                             </p>
                             <button
                                 class="text-xs font-bold uppercase tracking-wider text-rose group-hover:text-burgundy flex items-center gap-2 transition-colors">
@@ -652,7 +700,8 @@
                             </div>
                             <h3 class="text-2xl font-serif text-charcoal mb-3">Desenvolvimento Infantil</h3>
                             <p class="text-muted text-sm leading-relaxed mb-6 font-light">
-                                Acompanhamento de atrasos na fala, trocas na linguagem e distúrbios de aprendizagem na infância e adolescência.
+                                Acompanhamento de atrasos na fala, trocas na linguagem e distúrbios de aprendizagem na
+                                infância e adolescência.
                             </p>
                             <button
                                 class="text-xs font-bold uppercase tracking-wider text-rose group-hover:text-burgundy flex items-center gap-2 transition-colors">
@@ -670,7 +719,8 @@
                             </div>
                             <h3 class="text-2xl font-serif text-charcoal mb-3">Motricidade Orofacial</h3>
                             <p class="text-muted text-sm leading-relaxed mb-6 font-light">
-                                Correção de alterações na mastigação, respiração, deglutição e suporte essencial pós-cirurgias ortognáticas.
+                                Correção de alterações na mastigação, respiração, deglutição e suporte essencial
+                                pós-cirurgias ortognáticas.
                             </p>
                             <button
                                 class="text-xs font-bold uppercase tracking-wider text-rose group-hover:text-burgundy flex items-center gap-2 transition-colors">
@@ -688,7 +738,8 @@
                             </div>
                             <h3 class="text-2xl font-serif text-charcoal mb-3">Reabilitação Auditiva</h3>
                             <p class="text-muted text-sm leading-relaxed mb-6 font-light">
-                                Treinamento do processamento auditivo central e adaptação focada em maior conforto para usuários de aparelhos auditivos.
+                                Treinamento do processamento auditivo central e adaptação focada em maior conforto para
+                                usuários de aparelhos auditivos.
                             </p>
                             <button
                                 class="text-xs font-bold uppercase tracking-wider text-rose group-hover:text-burgundy flex items-center gap-2 transition-colors">
@@ -703,53 +754,76 @@
         </section>
 
         <!-- SEÇÃO: A CLÍNICA -->
-        <section id="a-clinica" class="relative py-24 lg:py-32 bg-white z-10 overflow-hidden border-t border-charcoal/5">
+        <section id="a-clinica"
+            class="relative py-24 lg:py-32 bg-white z-10 overflow-hidden border-t border-charcoal/5">
             <!-- Text Header -->
             <div class="container mx-auto px-6 max-w-[1400px] relative z-10 text-center mb-16 scroll-reveal">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm mb-6">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm mb-6">
                     Nossa Estrutura
                 </div>
                 <h2 class="text-4xl lg:text-5xl font-serif text-charcoal tracking-tight mb-6">
                     Um Ambiente <span class="text-burgundy">Projetado para Você</span>
                 </h2>
                 <p class="text-lg text-muted font-light leading-relaxed max-w-2xl mx-auto">
-                    A Clínica Hosi conta com espaços modernos e acolhedores. Cada detalhe foi pensado para proporcionar conforto, segurança e a melhor experiência de atendimento.
+                    A Clínica Hosi conta com espaços modernos e acolhedores. Cada detalhe foi pensado para proporcionar
+                    conforto, segurança e a melhor experiência de atendimento.
                 </p>
             </div>
 
             <!-- Image Grid (Bento Style) -->
             <div class="container mx-auto px-6 max-w-[1400px] relative z-10">
-                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-12 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[250px] lg:auto-rows-[300px]">
-                    
+                <div
+                    class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-12 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[250px] lg:auto-rows-[300px]">
+
                     <!-- Item 1: Large (Denise atendimento) -->
-                    <div class="col-span-2 md:col-span-2 lg:col-span-5 row-span-2 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal border-gradient">
-                        <img src="./images/atendimento-denise.png" alt="Odontologia Especializada" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-wine/80 via-transparent to-transparent"></div>
+                    <div
+                        class="col-span-2 md:col-span-2 lg:col-span-5 row-span-2 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal border-gradient">
+                        <img src="./images/atendimento-denise.png" alt="Odontologia Especializada"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-wine/80 via-transparent to-transparent">
+                        </div>
                         <div class="absolute bottom-6 left-6">
-                            <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white text-[10px] uppercase tracking-widest font-semibold mb-2">Equipamentos de Ponta</div>
+                            <div
+                                class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-lg text-white text-[10px] uppercase tracking-widest font-semibold mb-2">
+                                Equipamentos de Ponta</div>
                             <h3 class="text-2xl font-serif text-white">Odontologia Especializada</h3>
                         </div>
                     </div>
-                    
+
                     <!-- Item 2: Ione Consultorio -->
-                    <div class="col-span-1 md:col-span-1 lg:col-span-3 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-100 border-gradient">
-                        <img src="./images/ione-fono-consultorio.jpg" alt="Consultório Fonoaudiologia" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
+                    <div
+                        class="col-span-1 md:col-span-1 lg:col-span-3 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-100 border-gradient">
+                        <img src="./images/ione-fono-consultorio.jpg" alt="Consultório Fonoaudiologia"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            loading="lazy">
                     </div>
 
                     <!-- Item 3: Denise 3 -->
-                    <div class="col-span-1 md:col-span-1 lg:col-span-4 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-200 border-gradient">
-                        <img src="./images/denise-atendimento3.png" alt="Atendimento Dra. Denise" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
+                    <div
+                        class="col-span-1 md:col-span-1 lg:col-span-4 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-200 border-gradient">
+                        <img src="./images/denise-atendimento3.png" alt="Atendimento Denise"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            loading="lazy">
                     </div>
 
                     <!-- Item 4: Denise 2 -->
-                    <div class="col-span-1 md:col-span-1 lg:col-span-3 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-100 border-gradient">
-                        <img src="./images/desnise-atendimento2.png" alt="Estrutura e Conforto" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
+                    <div
+                        class="col-span-1 md:col-span-1 lg:col-span-3 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-100 border-gradient">
+                        <img src="./images/desnise-atendimento2.png" alt="Estrutura e Conforto"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            loading="lazy">
                     </div>
 
                     <!-- Item 5: Ione Atendimento -->
-                    <div class="col-span-1 md:col-span-2 lg:col-span-4 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-200 border-gradient">
-                        <img src="./images/ione-atendimento.png" alt="Espaço Fonoaudiologia" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
-                        <div class="absolute inset-0 bg-gradient-to-t from-wine/80 via-transparent to-transparent"></div>
+                    <div
+                        class="col-span-1 md:col-span-2 lg:col-span-4 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-200 border-gradient">
+                        <img src="./images/ione-atendimento.png" alt="Espaço Fonoaudiologia"
+                            class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-wine/80 via-transparent to-transparent">
+                        </div>
                         <div class="absolute bottom-6 left-6">
                             <h3 class="text-xl font-serif text-white">Espaço Fonoaudiologia</h3>
                         </div>
@@ -759,83 +833,107 @@
         </section>
 
         <!-- SEÇÃO: DEPOIMENTOS -->
-        <section id="depoimentos" class="relative py-24 lg:py-32 bg-beige z-10 overflow-hidden border-t border-charcoal/5">
+        <section id="depoimentos"
+            class="relative py-24 lg:py-32 bg-beige z-10 overflow-hidden border-t border-charcoal/5">
             <!-- Background element -->
-            <div class="absolute top-0 left-[-10%] w-[500px] h-[500px] bg-burgundy/5 rounded-full blur-[100px] pointer-events-none"></div>
+            <div
+                class="absolute top-0 left-[-10%] w-[500px] h-[500px] bg-burgundy/5 rounded-full blur-[100px] pointer-events-none">
+            </div>
 
             <div class="container mx-auto px-6 max-w-[1400px] relative z-10">
-                
+
                 <div class="text-center mb-16 scroll-reveal">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm mb-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm mb-6">
                         O que dizem
                     </div>
                     <h2 class="text-4xl lg:text-5xl font-serif text-charcoal tracking-tight mb-6">
                         Histórias Reais de <span class="text-burgundy">Transformação</span>
                     </h2>
                     <p class="text-lg text-muted font-light leading-relaxed max-w-2xl mx-auto">
-                        A satisfação e o sorriso dos nossos pacientes são o nosso maior reconhecimento. Leia algumas experiências com a nossa clínica.
+                        A satisfação e o sorriso dos nossos pacientes são o nosso maior reconhecimento. Leia algumas
+                        experiências com a nossa clínica.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    
+
                     <!-- Depoimento 1 -->
-                    <div class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal delay-100 relative h-full flex flex-col">
+                    <div
+                        class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal delay-100 relative h-full flex flex-col">
                         <div class="flex items-center gap-1 text-rose mb-6">
-                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
                         </div>
                         <p class="text-charcoal font-serif text-lg leading-relaxed mb-8 italic flex-grow">
-                            "A Dra. Denise transformou meu sorriso com as lentes de contato. O ambiente é incrível, super aconchegante e o atendimento é espetacular do início ao fim."
+                            "A Denise transformou meu sorriso com as lentes de contato. O ambiente é incrível,
+                            super aconchegante e o atendimento é espetacular do início ao fim."
                         </p>
                         <div class="flex items-center gap-4 mt-auto">
-                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Paciente" class="w-12 h-12 rounded-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80"
+                                alt="Paciente" class="w-12 h-12 rounded-full object-cover">
                             <div>
                                 <h4 class="font-bold text-sm text-charcoal">Marina Silva</h4>
                                 <span class="text-[10px] uppercase tracking-widest text-muted">Lentes de Contato</span>
                             </div>
                         </div>
                         <!-- Decorative Quote Icon -->
-                        <div class="absolute top-8 right-8 text-burgundy/5 group-hover:text-burgundy/10 transition-colors">
+                        <div
+                            class="absolute top-8 right-8 text-burgundy/5 group-hover:text-burgundy/10 transition-colors">
                             <i class="ph-fill ph-quotes text-6xl"></i>
                         </div>
                     </div>
 
                     <!-- Depoimento 2 -->
-                    <div class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal delay-200 relative h-full flex flex-col md:-mt-6 md:mb-6">
+                    <div
+                        class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal delay-200 relative h-full flex flex-col md:-mt-6 md:mb-6">
                         <div class="flex items-center gap-1 text-rose mb-6">
-                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
                         </div>
                         <p class="text-charcoal font-serif text-lg leading-relaxed mb-8 italic flex-grow">
-                            "Cheguei com muita dor e medo de dentista, mas a equipe toda me acolheu muito bem. O procedimento foi indolor e me devolveu a confiança para sorrir novamente."
+                            "Cheguei com muita dor e medo de dentista, mas a equipe toda me acolheu muito bem. O
+                            procedimento foi indolor e me devolveu a confiança para sorrir novamente."
                         </p>
                         <div class="flex items-center gap-4 mt-auto">
-                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Paciente" class="w-12 h-12 rounded-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80"
+                                alt="Paciente" class="w-12 h-12 rounded-full object-cover">
                             <div>
                                 <h4 class="font-bold text-sm text-charcoal">Carlos Eduardo</h4>
                                 <span class="text-[10px] uppercase tracking-widest text-muted">Implantes Guiados</span>
                             </div>
                         </div>
-                        <div class="absolute top-8 right-8 text-burgundy/5 group-hover:text-burgundy/10 transition-colors">
+                        <div
+                            class="absolute top-8 right-8 text-burgundy/5 group-hover:text-burgundy/10 transition-colors">
                             <i class="ph-fill ph-quotes text-6xl"></i>
                         </div>
                     </div>
 
                     <!-- Depoimento 3 -->
-                    <div class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal delay-300 relative h-full flex flex-col">
+                    <div
+                        class="bg-white rounded-3xl p-8 border border-charcoal/5 shadow-soft hover-lift group border-gradient scroll-reveal delay-300 relative h-full flex flex-col">
                         <div class="flex items-center gap-1 text-rose mb-6">
-                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
                         </div>
                         <p class="text-charcoal font-serif text-lg leading-relaxed mb-8 italic flex-grow">
-                            "O tratamento fonoaudiológico com a Dra. Ione fez maravilhas para o desenvolvimento da fala do meu filho. Somos eternamente gratos pelo cuidado e profissionalismo!"
+                            "O tratamento fonoaudiológico com a Dra. Ione fez maravilhas para o desenvolvimento da fala
+                            do meu filho. Somos eternamente gratos pelo cuidado e profissionalismo!"
                         </p>
                         <div class="flex items-center gap-4 mt-auto">
-                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Paciente" class="w-12 h-12 rounded-full object-cover">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                                alt="Paciente" class="w-12 h-12 rounded-full object-cover">
                             <div>
                                 <h4 class="font-bold text-sm text-charcoal">Ana Beatriz</h4>
-                                <span class="text-[10px] uppercase tracking-widest text-muted">Desenvolvimento Infantil</span>
+                                <span class="text-[10px] uppercase tracking-widest text-muted">Desenvolvimento
+                                    Infantil</span>
                             </div>
                         </div>
-                        <div class="absolute top-8 right-8 text-burgundy/5 group-hover:text-burgundy/10 transition-colors">
+                        <div
+                            class="absolute top-8 right-8 text-burgundy/5 group-hover:text-burgundy/10 transition-colors">
                             <i class="ph-fill ph-quotes text-6xl"></i>
                         </div>
                     </div>
@@ -843,7 +941,233 @@
                 </div>
             </div>
         </section>
+
+        <!-- SEÇÃO: DÚVIDAS (FAQ) -->
+        <section id="duvidas" class="relative py-24 lg:py-32 bg-white z-10 overflow-hidden border-t border-charcoal/5">
+            <div class="container mx-auto px-6 max-w-[1400px] relative z-10">
+                <div class="flex flex-col lg:flex-row gap-16 lg:gap-24">
+
+                    <!-- Left Sidebar (Sticky) -->
+                    <div class="lg:w-1/3 lg:sticky lg:top-32 h-max scroll-reveal">
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy/10 border border-burgundy/20 text-burgundy text-[10px] font-bold uppercase tracking-widest shadow-sm mb-6">
+                            Perguntas Frequentes
+                        </div>
+                        <h2 class="text-4xl lg:text-5xl font-serif text-charcoal tracking-tight mb-6">
+                            Esclareça suas <span class="text-burgundy">Dúvidas</span>
+                        </h2>
+                        <p class="text-lg text-muted font-light leading-relaxed mb-8">
+                            Reunimos as principais perguntas dos nossos pacientes para ajudar você a entender melhor
+                            nossos métodos, atendimentos e estrutura.
+                        </p>
+                        <a href="https://wa.me/+5511976977145" target="_blank"
+                            class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-wa text-white font-medium shadow-soft animate-pulse-wa hover:brightness-110 transition-all w-max">
+                            <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+                            <span class="text-sm">Falar no WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Right FAQ Accordion -->
+                    <div class="lg:w-2/3 flex flex-col gap-4">
+
+                        <!-- FAQ Item 1 -->
+                        <div
+                            class="faq-item bg-white border border-charcoal/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-burgundy/30 scroll-reveal delay-100">
+                            <button
+                                class="faq-btn w-full px-8 py-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
+                                <span class="text-lg font-serif text-charcoal font-medium">Vocês atendem por convênio ou
+                                    plano de saúde?</span>
+                                <div
+                                    class="w-8 h-8 rounded-full bg-beige flex items-center justify-center text-charcoal flex-shrink-0 transition-transform duration-300 faq-icon">
+                                    <i class="ph-bold ph-plus"></i>
+                                </div>
+                            </button>
+                            <div class="faq-content h-0 overflow-hidden transition-all duration-500 ease-in-out px-8">
+                                <p class="text-muted font-light leading-relaxed pb-6 pt-2">
+                                    Trabalhamos exclusivamente com <strong>atendimentos particulares</strong> para
+                                    garantir o mais alto padrão de qualidade, tempo adequado de consulta e uso dos
+                                    melhores materiais, sem as restrições impostas pelas operadoras. No entanto,
+                                    fornecemos toda a documentação, laudos e recibos necessários para que você solicite
+                                    o <strong>reembolso</strong> junto ao seu convênio.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div
+                            class="faq-item bg-white border border-charcoal/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-burgundy/30 scroll-reveal delay-200">
+                            <button
+                                class="faq-btn w-full px-8 py-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
+                                <span class="text-lg font-serif text-charcoal font-medium">Como funciona a primeira
+                                    avaliação odontológica?</span>
+                                <div
+                                    class="w-8 h-8 rounded-full bg-beige flex items-center justify-center text-charcoal flex-shrink-0 transition-transform duration-300 faq-icon">
+                                    <i class="ph-bold ph-plus"></i>
+                                </div>
+                            </button>
+                            <div class="faq-content h-0 overflow-hidden transition-all duration-500 ease-in-out px-8">
+                                <p class="text-muted font-light leading-relaxed pb-6 pt-2">
+                                    A sua primeira consulta com a Denise vai muito além de um exame básico.
+                                    Realizamos uma avaliação clínica detalhada, incluindo fotografias de alta resolução
+                                    e, se necessário, escaneamento intraoral. O objetivo é ouvir suas queixas, alinhar
+                                    expectativas e desenhar um plano de tratamento 100% personalizado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div
+                            class="faq-item bg-white border border-charcoal/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-burgundy/30 scroll-reveal delay-300">
+                            <button
+                                class="faq-btn w-full px-8 py-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
+                                <span class="text-lg font-serif text-charcoal font-medium">Quais as idades atendidas na
+                                    fonoaudiologia?</span>
+                                <div
+                                    class="w-8 h-8 rounded-full bg-beige flex items-center justify-center text-charcoal flex-shrink-0 transition-transform duration-300 faq-icon">
+                                    <i class="ph-bold ph-plus"></i>
+                                </div>
+                            </button>
+                            <div class="faq-content h-0 overflow-hidden transition-all duration-500 ease-in-out px-8">
+                                <p class="text-muted font-light leading-relaxed pb-6 pt-2">
+                                    A Ione atende pacientes de todas as faixas etárias. Desde bebês e crianças em
+                                    fase de desenvolvimento da fala e linguagem, até adultos e idosos que necessitam de
+                                    reabilitação vocal, correção de motricidade orofacial ou treinamento do
+                                    processamento auditivo.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div
+                            class="faq-item bg-white border border-charcoal/10 rounded-2xl overflow-hidden transition-all duration-300 hover:border-burgundy/30 scroll-reveal delay-100">
+                            <button
+                                class="faq-btn w-full px-8 py-6 text-left flex items-center justify-between gap-4 focus:outline-none cursor-pointer">
+                                <span class="text-lg font-serif text-charcoal font-medium">Os tratamentos estéticos
+                                    (lentes) causam dor?</span>
+                                <div
+                                    class="w-8 h-8 rounded-full bg-beige flex items-center justify-center text-charcoal flex-shrink-0 transition-transform duration-300 faq-icon">
+                                    <i class="ph-bold ph-plus"></i>
+                                </div>
+                            </button>
+                            <div class="faq-content h-0 overflow-hidden transition-all duration-500 ease-in-out px-8">
+                                <p class="text-muted font-light leading-relaxed pb-6 pt-2">
+                                    Não. A Clínica Hosi preza pelo "conforto absoluto". Utilizamos anestesias modernas e
+                                    técnicas minimamente invasivas para garantir que você não sinta dor durante a
+                                    instalação de facetas, lentes de contato ou implantes. A experiência é pensada para
+                                    ser relaxante e segura.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- FOOTER PREMIUM -->
+    <footer class="bg-charcoal text-white pt-20 pb-10 relative overflow-hidden">
+        <!-- Ambient subtle glow -->
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-burgundy/20 rounded-full blur-[120px] pointer-events-none">
+        </div>
+
+        <div class="container mx-auto px-6 max-w-[1400px] relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16 scroll-reveal">
+                <!-- Branding & Info -->
+                <div class="col-span-1 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="./images/HOSI_Forma.png" alt="Hosi Logo"
+                            class="w-10 h-10 object-contain brightness-0 invert">
+                        <span class="font-serif text-2xl font-semibold tracking-tight">HOSI</span>
+                    </div>
+                    <p class="text-sm text-white/60 font-light leading-relaxed mb-8">
+                        Clínica de especialidades integradas unindo o melhor da Odontologia e Fonoaudiologia com um
+                        padrão de excelência e atendimento humanizado.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.instagram.com/clinicahosioficial/" target="_blank" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center
+                            justify-center hover:bg-burgundy hover:border-burgundy transition-all duration-300">
+                            <i class="ph-fill ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="https://web.facebook.com/clinicahosioficial/?locale=pt_BR&_rdc=1&_rdr#" target="_blank"
+                            class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center
+                            justify-center hover:bg-burgundy hover:border-burgundy transition-all duration-300">
+                            <i class="ph-fill ph-facebook-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div class="col-span-1 lg:col-span-1 lg:ml-12">
+                    <h4 class="font-serif text-lg mb-6">Navegação</h4>
+                    <ul class="space-y-4 text-sm font-light text-white/60">
+                        <li><a href="#dra-denise" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="ph-bold ph-caret-right text-[10px] text-burgundy"></i> Odontologia</a></li>
+                        <li><a href="#dra-ione" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="ph-bold ph-caret-right text-[10px] text-burgundy"></i> Fonoaudiologia</a>
+                        </li>
+                        <li><a href="#a-clinica" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="ph-bold ph-caret-right text-[10px] text-burgundy"></i> A Clínica</a></li>
+                        <li><a href="#depoimentos" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="ph-bold ph-caret-right text-[10px] text-burgundy"></i> Depoimentos</a></li>
+                        <li><a href="#duvidas" class="hover:text-white transition-colors flex items-center gap-2"><i
+                                    class="ph-bold ph-caret-right text-[10px] text-burgundy"></i> Dúvidas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato -->
+                <div class="col-span-1 lg:col-span-1">
+                    <h4 class="font-serif text-lg mb-6">Contato</h4>
+                    <ul class="space-y-4 text-sm font-light text-white/60">
+                        <li class="flex gap-3">
+                            <i class="ph-bold ph-whatsapp-logo text-lg text-burgundy flex-shrink-0 mt-0.5"></i>
+                            <a href="https://wa.me/+5511976977145" target="_blank"
+                                class="hover:text-white transition-colors">(11)
+                                97697-7145</a>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="ph-bold ph-envelope-simple text-lg text-burgundy flex-shrink-0 mt-0.5"></i>
+                            <a href="mailto:contato@clinicahosi.com.br"
+                                class="hover:text-white transition-colors">contato@clinicahosi.com.br</a>
+                        </li>
+                        <li class="flex gap-3">
+                            <i class="ph-bold ph-map-pin text-lg text-burgundy flex-shrink-0 mt-0.5"></i>
+                            <span>Av. Ibirapuera, 2907 - Moema<br>Conjunto 1515/1516<br>São Paulo - SP</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Horário -->
+                <div class="col-span-1 lg:col-span-1">
+                    <h4 class="font-serif text-lg mb-6">Atendimento</h4>
+                    <ul class="space-y-4 text-sm font-light text-white/60">
+                        <li class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span>Segunda a Sexta</span>
+                            <span class="text-white font-medium">08:00 - 19:00</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-white/10 pb-2">
+                            <span>Sábado</span>
+                            <span class="text-white font-medium">08:00 - 13:00</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-2">
+                            <span>Domingos e Feriados</span>
+                            <span class="text-burgundy font-medium">Fechado</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div
+                class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-light text-white/40">
+                <p>&copy; 2026 Clínica Hosi. Todos os direitos reservados.</p>
+                <div class="flex items-center gap-1">
+                    Desenvolvido por Bruno Hoshi (com Antigravity AI)
+                </div>
+            </div>
+        </div>
+    </footer>
 
     <!-- SCRIPTS GSAP & ANIMAÇÕES (Aceleradas) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -916,6 +1240,31 @@
                     });
                 });
             }
+
+            // FAQ Accordion Logic
+            const faqBtns = document.querySelectorAll('.faq-btn');
+            faqBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const content = btn.nextElementSibling;
+                    const icon = btn.querySelector('.faq-icon');
+                    const isOpen = content.style.height && content.style.height !== '0px';
+
+                    // Fecha todos os outros
+                    document.querySelectorAll('.faq-content').forEach(c => {
+                        c.style.height = '0px';
+                        c.style.paddingTop = '0px';
+                        c.style.paddingBottom = '0px';
+                    });
+                    document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+                    document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('border-burgundy/30'));
+
+                    if (!isOpen) {
+                        content.style.height = content.scrollHeight + 'px';
+                        icon.style.transform = 'rotate(45deg)'; // Transforma + em X
+                        btn.parentElement.classList.add('border-burgundy/30');
+                    }
+                });
+            });
         });
     </script>
 </body>
