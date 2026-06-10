@@ -1169,6 +1169,47 @@
         </div>
     </footer>
 
+    <!-- MODAL DE DETALHES -->
+    <div id="serviceModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-charcoal/60 backdrop-blur-sm cursor-pointer" onclick="closeModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="bg-white rounded-3xl w-full max-w-lg relative z-10 shadow-2xl transform translate-y-8 transition-all duration-300 flex flex-col max-h-[90vh] overflow-hidden" id="modalContent">
+            <!-- Header -->
+            <div class="p-6 sm:p-8 pb-4 flex items-start justify-between border-b border-charcoal/5">
+                <div class="flex items-center gap-4">
+                    <div id="modalIconContainer" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm border border-charcoal/5">
+                        <i id="modalIcon" class="ph-fill ph-tooth"></i>
+                    </div>
+                    <h3 id="modalTitle" class="text-2xl font-serif text-charcoal">Título do Serviço</h3>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 flex items-center justify-center rounded-full bg-charcoal/5 text-charcoal hover:bg-burgundy hover:text-white transition-colors cursor-pointer">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+            </div>
+            <!-- Body -->
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <p id="modalDescription" class="text-muted leading-relaxed font-light text-[15px]">
+                    Descrição detalhada.
+                </p>
+                <div class="mt-8 pt-6 border-t border-charcoal/5">
+                    <h4 class="font-bold text-sm text-charcoal uppercase tracking-widest mb-4">Principais Benefícios</h4>
+                    <ul id="modalBenefits" class="space-y-3">
+                        <!-- Beneficios gerados por JS -->
+                    </ul>
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="p-6 sm:p-8 pt-4 bg-beige/50 border-t border-charcoal/5 flex justify-end">
+                <a href="https://wa.me/+5511976977145" target="_blank" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-6 py-3 rounded-xl bg-wa text-white font-medium shadow-soft hover:brightness-110 transition-all text-sm">
+                    <i class="ph-bold ph-whatsapp-logo text-lg"></i>
+                    Agendar Avaliação
+                </a>
+            </div>
+        </div>
+    </div>
+
     <!-- SCRIPTS GSAP & ANIMAÇÕES (Aceleradas) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script>
@@ -1265,6 +1306,104 @@
                     }
                 });
             });
+
+            // Modal de Detalhes dos Serviços
+            const serviceDetails = {
+                'Lentes de Contato': {
+                    icon: 'ph-tooth',
+                    colorClass: 'text-burgundy bg-white',
+                    desc: 'As lentes de contato dentais são finíssimas lâminas de porcelana aplicadas sobre os dentes para corrigir formato, cor, tamanho ou pequenos desalinhamentos. O planejamento é 100% digital, garantindo altíssima precisão e um sorriso harmonioso com resultados extremamente naturais.',
+                    benefits: ['Planejamento digital preciso', 'Procedimento rápido e indolor', 'Estética natural incomparável', 'Alta durabilidade e resistência']
+                },
+                'Implantes Guiados': {
+                    icon: 'ph-bandaids',
+                    colorClass: 'text-burgundy bg-white',
+                    desc: 'Nossa técnica de cirurgia guiada por computador permite a instalação de implantes sem a necessidade de cortes extensos. O procedimento é planejado virtualmente em 3D e executado com guias cirúrgicos de precisão. O resultado é um pós-operatório muito mais confortável e rápido.',
+                    benefits: ['Cirurgia minimamente invasiva', 'Maior precisão e segurança', 'Pós-operatório rápido e confortável', 'Recuperação estética e funcional']
+                },
+                'Harmonização Orofacial': {
+                    icon: 'ph-magic-wand',
+                    colorClass: 'text-burgundy bg-white',
+                    desc: 'A harmonização orofacial visa devolver o equilíbrio estético e funcional da face. Utilizamos procedimentos seguros, como aplicação de toxina botulínica e preenchedores de alta qualidade, para valorizar seus traços naturais e repor volumes faciais de forma elegante.',
+                    benefits: ['Resultados sutis e elegantes', 'Equilíbrio das proporções faciais', 'Prevenção de linhas de expressão', 'Materiais premium e seguros']
+                },
+                'Ortodontia Invisível': {
+                    icon: 'ph-sparkle',
+                    colorClass: 'text-burgundy bg-white',
+                    desc: 'Alinhe seu sorriso com alinhadores invisíveis, que oferecem estética impecável durante o tratamento, sem fios metálicos. Você pode removê-los para se alimentar e higienizar os dentes. O tratamento costuma ser muito mais rápido e confortável do que os aparelhos tradicionais.',
+                    benefits: ['Aparelho 100% transparente', 'Conforto sem machucar a boca', 'Total liberdade para comer', 'Tratamentos mais rápidos']
+                },
+                'Terapia da Voz': {
+                    icon: 'ph-waves',
+                    colorClass: 'text-rose bg-beige',
+                    desc: 'Cuidado especializado para a sua saúde vocal. Seja para reabilitação após cirurgias, tratamento de rouquidão crônica ou fadiga vocal, o objetivo é ensinar o paciente a utilizar sua voz de forma saudável. Ideal para profissionais como professores, cantores e palestrantes.',
+                    benefits: ['Prevenção de lesões nas pregas vocais', 'Maior resistência vocal', 'Técnicas de respiração', 'Eliminação da rouquidão']
+                },
+                'Desenvolvimento Infantil': {
+                    icon: 'ph-baby',
+                    colorClass: 'text-rose bg-beige',
+                    desc: 'Intervenção fonoaudiológica humanizada para crianças e adolescentes. O foco é diagnosticar e tratar atrasos na fala, dificuldades de articulação, trocas na linguagem oral e transtornos de aprendizagem escolar, sempre com uma abordagem lúdica.',
+                    benefits: ['Abordagem lúdica e acolhedora', 'Estímulo ao desenvolvimento da linguagem', 'Tratamento de trocas de fala', 'Suporte na aprendizagem escolar']
+                },
+                'Motricidade Orofacial': {
+                    icon: 'ph-smiley',
+                    colorClass: 'text-rose bg-beige',
+                    desc: 'Esta área atua no equilíbrio das funções essenciais: respiração, sucção, mastigação e deglutição. Tratamos desde a respiração oral crônica (que altera o formato da face) até alterações mastigatórias, oferecendo também suporte pré e pós-cirurgia ortognática.',
+                    benefits: ['Correção da respiração oral', 'Adequação da mastigação e deglutição', 'Preparação para cirurgias ortognáticas', 'Equilíbrio da musculatura da face']
+                },
+                'Reabilitação Auditiva': {
+                    icon: 'ph-ear',
+                    colorClass: 'text-rose bg-beige',
+                    desc: 'Treinamento auditivo para aprimorar o processamento auditivo central, ajudando o cérebro a interpretar melhor os sons e a fala em ambientes ruidosos. É um suporte valioso para adaptação com aparelhos auditivos e pacientes com dificuldades de foco.',
+                    benefits: ['Melhora na compreensão da fala', 'Treinamento auditivo central', 'Adaptação a aparelhos auditivos', 'Aumento de foco e concentração']
+                }
+            };
+
+            const serviceModal = document.getElementById('serviceModal');
+            const modalContent = document.getElementById('modalContent');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDescription');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalIconContainer = document.getElementById('modalIconContainer');
+            const modalBenefits = document.getElementById('modalBenefits');
+
+            document.querySelectorAll('.bg-white.rounded-3xl.p-8').forEach(card => {
+                const titleEl = card.querySelector('h3');
+                const btnEl = card.querySelector('button');
+                
+                if (titleEl && btnEl && btnEl.textContent.includes('Detalhes')) {
+                    // Mudar o cursor do botão para mostrar que é clicável
+                    btnEl.classList.add('cursor-pointer');
+                    
+                    btnEl.addEventListener('click', () => {
+                        const title = titleEl.textContent.trim();
+                        const data = serviceDetails[title];
+                        if (!data) return;
+
+                        modalTitle.textContent = title;
+                        modalDesc.textContent = data.desc;
+                        modalIcon.className = `ph-fill ${data.icon}`;
+                        modalIconContainer.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm border border-charcoal/5 ${data.colorClass}`;
+
+                        modalBenefits.innerHTML = '';
+                        data.benefits.forEach(benefit => {
+                            modalBenefits.innerHTML += `<li class="flex items-start gap-2 text-sm text-charcoal/80"><i class="ph-bold ph-check text-burgundy mt-1 flex-shrink-0"></i> <span>${benefit}</span></li>`;
+                        });
+                        
+                        serviceModal.classList.remove('opacity-0', 'pointer-events-none');
+                        setTimeout(() => {
+                            modalContent.classList.remove('translate-y-8');
+                        }, 10);
+                    });
+                }
+            });
+
+            window.closeModal = function() {
+                modalContent.classList.add('translate-y-8');
+                setTimeout(() => {
+                    serviceModal.classList.add('opacity-0', 'pointer-events-none');
+                }, 300);
+            }
         });
     </script>
 </body>
