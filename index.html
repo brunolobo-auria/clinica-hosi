@@ -8,11 +8,22 @@
     <title>Clínica Hosi | Odontologia & Fonoaudiologia</title>
     <link rel="icon" type="image/png" href="./assets/favicon.png">
 
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Preload das fontes principais para performance -->
+    <link rel="preload" href="./assets/fonts/TTNorms-Regular.otf" as="font" type="font/otf" crossorigin>
+    <link rel="preload" href="./assets/fonts/TTNorms-Bold.otf" as="font" type="font/otf" crossorigin>
+
+    <!-- CSS (Substituindo @import por tags directas) -->
+    <link rel="stylesheet" href="./assets/css/fonts.css">
+    <link rel="stylesheet" href="./assets/css/reset.css">
+    <link rel="stylesheet" href="./assets/css/variables.css">
+    <link rel="stylesheet" href="./assets/css/layout.css">
+    <link rel="stylesheet" href="./assets/css/components.css">
+    <link rel="stylesheet" href="./assets/css/animations.css">
+
+    <!-- Scripts auxiliares deferidos quando possível -->
+    <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="./assets/js/config/tailwind.config.js"></script>
-
-    <link rel="stylesheet" href="./assets/css/main.css">
 </head>
 
 <body class="antialiased overflow-x-hidden selection:bg-burgundy/20 selection:text-burgundy">
