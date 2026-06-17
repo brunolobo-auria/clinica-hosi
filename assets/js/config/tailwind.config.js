@@ -12,8 +12,8 @@ window.tailwind.config = {
                 wa: '#25D366'
             },
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
-                serif: ['Playfair Display', 'serif'],
+                sans: ['TTNorms', 'sans-serif'],
+                serif: ['TTNorms', 'serif'],
             }
         }
     }
