@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 
 <head>
@@ -16,243 +16,9 @@
 
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        burgundy: '#295fb2',
-                        wine: '#1d4685',
-                        rose: '#09c38e',
-                        beige: '#F8FAFC',
-                        charcoal: '#000000',
-                        muted: '#4B5563',
-                        wa: '#25D366'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="./assets/js/config/tailwind.config.js"></script>
 
-    <style>
-        :root {
-            --grid-color: rgba(0, 0, 0, 0.04);
-            --beam-color: #295fb2;
-        }
-
-        body {
-            background-color: #F8FAFC;
-        }
-
-        .glass-header {
-            background: rgba(248, 250, 252, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(41, 95, 178, 0.05);
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 14px 44px rgba(0, 0, 0, 0.06);
-        }
-
-        .hero-word,
-        .hero-reveal-el,
-        .hero-image {
-            visibility: hidden;
-        }
-
-        .hero-word {
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #295fb2, #1d4685);
-            color: #fff;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(41, 95, 178, 0.25);
-        }
-
-        .btn-secondary {
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-
-        .btn-secondary:hover {
-            background-color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-        }
-
-        .hover-lift {
-            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
-        }
-
-        .hover-lift:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Gradient Border */
-        .border-gradient {
-            position: relative;
-            border-radius: 1.5rem;
-        }
-
-        .border-gradient::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            padding: 1px;
-            border-radius: 1.5rem;
-            background: linear-gradient(135deg, #295fb2, transparent);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            pointer-events: none;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-12px);
-            }
-
-            100% {
-                transform: translateY(0px);
-            }
-        }
-
-        .float-anim {
-            animation: float 8s ease-in-out infinite;
-        }
-
-        @keyframes pulseWa {
-            0% {
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
-            }
-
-            70% {
-                box-shadow: 0 0 0 20px rgba(37, 211, 102, 0);
-            }
-
-            100% {
-                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
-            }
-        }
-
-        .animate-pulse-wa {
-            animation: pulseWa 2s infinite;
-        }
-
-        /* Animações de Scroll */
-        .scroll-reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .scroll-reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .delay-100 {
-            transition-delay: 0.1s;
-        }
-
-        .delay-200 {
-            transition-delay: 0.2s;
-        }
-
-        .delay-300 {
-            transition-delay: 0.3s;
-        }
-
-        /* Parallax & Beams UI System */
-        .grid-line-v {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            background: var(--grid-color);
-            z-index: 0;
-        }
-
-        .grid-line-h {
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: var(--grid-color);
-            z-index: 0;
-        }
-
-        @keyframes beam-h {
-            0% {
-                left: -200px;
-                opacity: 0;
-            }
-
-            10%,
-            90% {
-                opacity: 1;
-            }
-
-            100% {
-                left: 100%;
-                opacity: 0;
-            }
-        }
-
-        @keyframes beam-v {
-            0% {
-                top: -200px;
-                opacity: 0;
-            }
-
-            10%,
-            90% {
-                opacity: 1;
-            }
-
-            100% {
-                top: 100%;
-                opacity: 0;
-            }
-        }
-
-        .beam-h {
-            position: absolute;
-            height: 1px;
-            width: 200px;
-            background: linear-gradient(90deg, transparent, var(--beam-color), transparent);
-            z-index: 10;
-            opacity: 0;
-        }
-
-        .beam-v {
-            position: absolute;
-            width: 1px;
-            height: 200px;
-            background: linear-gradient(180deg, transparent, var(--beam-color), transparent);
-            z-index: 10;
-            opacity: 0;
-        }
-    </style>
+    <link rel="stylesheet" href="./assets/css/main.css">
 </head>
 
 <body class="antialiased overflow-x-hidden selection:bg-burgundy/20 selection:text-burgundy">
@@ -263,7 +29,7 @@
             <div class="flex items-center justify-between h-20">
                 <!-- Logo / Nome -->
                 <div class="flex items-center gap-3">
-                    <img src="./images/HOSI_Forma.png" alt="Hosi Logo" class="w-10 h-10 object-contain">
+                    <img src="./assets/images/HOSI_Forma.png" alt="Hosi Logo" class="w-10 h-10 object-contain">
                     <span class="font-serif text-2xl font-semibold text-charcoal tracking-tight">HOSI</span>
                 </div>
 
@@ -444,7 +210,7 @@
                         <!-- Container Panorâmico Arredondado com Overflow Hidden -->
                         <div
                             class="relative w-[320px] h-[260px] sm:w-[460px] sm:h-[360px] lg:w-[560px] lg:h-[420px] rounded-[2rem] md:rounded-[3rem] overflow-hidden flex items-end justify-center bg-gradient-to-tr from-burgundy/5 to-transparent hero-image shadow-2xl z-10 border border-white/50">
-                            <img src="images/denise-ione-dupla.png" alt="Denise e Ione"
+                            <img src="./assets/images/denise-ione-dupla.png" alt="Denise e Ione"
                                 class="w-full h-auto object-contain object-bottom translate-y-[2%]" loading="lazy">
                         </div>
 
@@ -525,7 +291,7 @@
                         <div
                             class="flex items-center gap-4 p-4 bg-beige rounded-2xl border border-charcoal/5 shadow-soft w-max">
                             <img class="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm"
-                                src="./images/denise-perfil.png" alt="Denise" loading="lazy">
+                                src="./assets/images/denise-perfil.png" alt="Denise" loading="lazy">
                             <div>
                                 <p class="text-charcoal font-bold text-sm leading-tight">Denise</p>
                                 <p class="text-[10px] text-muted uppercase tracking-widest font-semibold mt-1">
@@ -660,7 +426,7 @@
                         <div
                             class="flex items-center gap-4 p-4 bg-white rounded-2xl border border-charcoal/5 shadow-soft w-max">
                             <img class="w-14 h-14 rounded-full object-cover border-2 border-beige shadow-sm"
-                                src="./images/ione-perfil.png" alt="Ione" loading="lazy">
+                                src="./assets/images/ione-perfil.png" alt="Ione" loading="lazy">
                             <div>
                                 <p class="text-charcoal font-bold text-sm leading-tight">Ione</p>
                                 <p class="text-[10px] text-muted uppercase tracking-widest font-semibold mt-1">
@@ -779,7 +545,7 @@
                     <!-- Item 1: Large (Denise atendimento) -->
                     <div
                         class="col-span-2 md:col-span-2 lg:col-span-5 row-span-2 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal border-gradient">
-                        <img src="./images/atendimento-denise.png" alt="Odontologia Especializada"
+                        <img src="./assets/images/atendimento-denise.png" alt="Odontologia Especializada"
                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-wine/80 via-transparent to-transparent">
@@ -795,7 +561,7 @@
                     <!-- Item 2: Ione Consultorio -->
                     <div
                         class="col-span-1 md:col-span-1 lg:col-span-3 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-100 border-gradient">
-                        <img src="./images/ione-fono-consultorio.jpg" alt="Consultório Fonoaudiologia"
+                        <img src="./assets/images/ione-fono-consultorio.jpg" alt="Consultório Fonoaudiologia"
                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             loading="lazy">
                     </div>
@@ -803,7 +569,7 @@
                     <!-- Item 3: Denise 3 -->
                     <div
                         class="col-span-1 md:col-span-1 lg:col-span-4 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-200 border-gradient">
-                        <img src="./images/denise-atendimento3.png" alt="Atendimento Denise"
+                        <img src="./assets/images/denise-atendimento3.png" alt="Atendimento Denise"
                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             loading="lazy">
                     </div>
@@ -811,7 +577,7 @@
                     <!-- Item 4: Denise 2 -->
                     <div
                         class="col-span-1 md:col-span-1 lg:col-span-3 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-100 border-gradient">
-                        <img src="./images/desnise-atendimento2.png" alt="Estrutura e Conforto"
+                        <img src="./assets/images/desnise-atendimento2.png" alt="Estrutura e Conforto"
                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             loading="lazy">
                     </div>
@@ -819,7 +585,7 @@
                     <!-- Item 5: Ione Atendimento -->
                     <div
                         class="col-span-1 md:col-span-2 lg:col-span-4 row-span-1 relative rounded-[2rem] overflow-hidden shadow-soft hover-lift group scroll-reveal delay-200 border-gradient">
-                        <img src="./images/ione-atendimento.png" alt="Espaço Fonoaudiologia"
+                        <img src="./assets/images/ione-atendimento.png" alt="Espaço Fonoaudiologia"
                             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             loading="lazy">
                         <div class="absolute inset-0 bg-gradient-to-t from-wine/80 via-transparent to-transparent">
@@ -1077,7 +843,7 @@
                 <!-- Branding & Info -->
                 <div class="col-span-1 lg:col-span-1">
                     <div class="flex items-center gap-3 mb-6">
-                        <img src="./images/HOSI_Forma.png" alt="Hosi Logo"
+                        <img src="./assets/images/HOSI_Forma.png" alt="Hosi Logo"
                             class="w-10 h-10 object-contain brightness-0 invert">
                         <span class="font-serif text-2xl font-semibold tracking-tight">HOSI</span>
                     </div>
@@ -1212,200 +978,7 @@
 
     <!-- SCRIPTS GSAP & ANIMAÇÕES (Aceleradas) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            gsap.set(".hero-word, .hero-reveal-el, .hero-image", { visibility: "visible" });
-
-            const tl = gsap.timeline();
-
-            tl.fromTo(".hero-word",
-                { y: 30, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.6, stagger: 0.04, ease: "power2.out" }
-            );
-
-            tl.fromTo(".hero-reveal-el",
-                { y: 20, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power2.out" },
-                "-=0.4"
-            );
-
-            tl.fromTo(".hero-image",
-                { y: 40, opacity: 0, scale: 0.98 },
-                { y: 0, opacity: 1, scale: 1, duration: 0.8, stagger: 0.1, ease: "power2.out" },
-                "-=0.6"
-            );
-
-            // Mouse Parallax
-            const heroSection = document.querySelector('section');
-            const parallaxItems = document.querySelectorAll('.hero-image');
-
-            // Scroll Reveal Observer
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.15
-            };
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-            document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
-
-            if (window.innerWidth > 768) {
-                heroSection.addEventListener('mousemove', (e) => {
-                    const x = (e.clientX / window.innerWidth - 0.5) * 2;
-                    const y = (e.clientY / window.innerHeight - 0.5) * 2;
-
-                    parallaxItems.forEach((item, index) => {
-                        const depth = index % 2 === 0 ? 10 : 20;
-                        gsap.to(item, {
-                            x: x * depth,
-                            y: y * depth,
-                            duration: 1,
-                            ease: "power2.out",
-                            overwrite: "auto"
-                        });
-                    });
-                });
-
-                heroSection.addEventListener('mouseleave', () => {
-                    gsap.to(parallaxItems, {
-                        x: 0,
-                        y: 0,
-                        duration: 1,
-                        ease: "power2.out"
-                    });
-                });
-            }
-
-            // FAQ Accordion Logic
-            const faqBtns = document.querySelectorAll('.faq-btn');
-            faqBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const content = btn.nextElementSibling;
-                    const icon = btn.querySelector('.faq-icon');
-                    const isOpen = content.style.height && content.style.height !== '0px';
-
-                    // Fecha todos os outros
-                    document.querySelectorAll('.faq-content').forEach(c => {
-                        c.style.height = '0px';
-                        c.style.paddingTop = '0px';
-                        c.style.paddingBottom = '0px';
-                    });
-                    document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
-                    document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('border-burgundy/30'));
-
-                    if (!isOpen) {
-                        content.style.height = content.scrollHeight + 'px';
-                        icon.style.transform = 'rotate(45deg)'; // Transforma + em X
-                        btn.parentElement.classList.add('border-burgundy/30');
-                    }
-                });
-            });
-
-            // Modal de Detalhes dos Serviços
-            const serviceDetails = {
-                'Lentes de Contato': {
-                    icon: 'ph-tooth',
-                    colorClass: 'text-burgundy bg-white',
-                    desc: 'As lentes de contato dentais são finíssimas lâminas de porcelana aplicadas sobre os dentes para corrigir formato, cor, tamanho ou pequenos desalinhamentos. O planejamento é 100% digital, garantindo altíssima precisão e um sorriso harmonioso com resultados extremamente naturais.',
-                    benefits: ['Planejamento digital preciso', 'Procedimento rápido e indolor', 'Estética natural incomparável', 'Alta durabilidade e resistência']
-                },
-                'Implantes Guiados': {
-                    icon: 'ph-bandaids',
-                    colorClass: 'text-burgundy bg-white',
-                    desc: 'Nossa técnica de cirurgia guiada por computador permite a instalação de implantes sem a necessidade de cortes extensos. O procedimento é planejado virtualmente em 3D e executado com guias cirúrgicos de precisão. O resultado é um pós-operatório muito mais confortável e rápido.',
-                    benefits: ['Cirurgia minimamente invasiva', 'Maior precisão e segurança', 'Pós-operatório rápido e confortável', 'Recuperação estética e funcional']
-                },
-                'Harmonização Orofacial': {
-                    icon: 'ph-magic-wand',
-                    colorClass: 'text-burgundy bg-white',
-                    desc: 'A harmonização orofacial visa devolver o equilíbrio estético e funcional da face. Utilizamos procedimentos seguros, como aplicação de toxina botulínica e preenchedores de alta qualidade, para valorizar seus traços naturais e repor volumes faciais de forma elegante.',
-                    benefits: ['Resultados sutis e elegantes', 'Equilíbrio das proporções faciais', 'Prevenção de linhas de expressão', 'Materiais premium e seguros']
-                },
-                'Ortodontia Invisível': {
-                    icon: 'ph-sparkle',
-                    colorClass: 'text-burgundy bg-white',
-                    desc: 'Alinhe seu sorriso com alinhadores invisíveis, que oferecem estética impecável durante o tratamento, sem fios metálicos. Você pode removê-los para se alimentar e higienizar os dentes. O tratamento costuma ser muito mais rápido e confortável do que os aparelhos tradicionais.',
-                    benefits: ['Aparelho 100% transparente', 'Conforto sem machucar a boca', 'Total liberdade para comer', 'Tratamentos mais rápidos']
-                },
-                'Terapia da Voz': {
-                    icon: 'ph-waves',
-                    colorClass: 'text-rose bg-beige',
-                    desc: 'Cuidado especializado para a sua saúde vocal. Seja para reabilitação após cirurgias, tratamento de rouquidão crônica ou fadiga vocal, o objetivo é ensinar o paciente a utilizar sua voz de forma saudável. Ideal para profissionais como professores, cantores e palestrantes.',
-                    benefits: ['Prevenção de lesões nas pregas vocais', 'Maior resistência vocal', 'Técnicas de respiração', 'Eliminação da rouquidão']
-                },
-                'Desenvolvimento Infantil': {
-                    icon: 'ph-baby',
-                    colorClass: 'text-rose bg-beige',
-                    desc: 'Intervenção fonoaudiológica humanizada para crianças e adolescentes. O foco é diagnosticar e tratar atrasos na fala, dificuldades de articulação, trocas na linguagem oral e transtornos de aprendizagem escolar, sempre com uma abordagem lúdica.',
-                    benefits: ['Abordagem lúdica e acolhedora', 'Estímulo ao desenvolvimento da linguagem', 'Tratamento de trocas de fala', 'Suporte na aprendizagem escolar']
-                },
-                'Motricidade Orofacial': {
-                    icon: 'ph-smiley',
-                    colorClass: 'text-rose bg-beige',
-                    desc: 'Esta área atua no equilíbrio das funções essenciais: respiração, sucção, mastigação e deglutição. Tratamos desde a respiração oral crônica (que altera o formato da face) até alterações mastigatórias, oferecendo também suporte pré e pós-cirurgia ortognática.',
-                    benefits: ['Correção da respiração oral', 'Adequação da mastigação e deglutição', 'Preparação para cirurgias ortognáticas', 'Equilíbrio da musculatura da face']
-                },
-                'Reabilitação Auditiva': {
-                    icon: 'ph-ear',
-                    colorClass: 'text-rose bg-beige',
-                    desc: 'Treinamento auditivo para aprimorar o processamento auditivo central, ajudando o cérebro a interpretar melhor os sons e a fala em ambientes ruidosos. É um suporte valioso para adaptação com aparelhos auditivos e pacientes com dificuldades de foco.',
-                    benefits: ['Melhora na compreensão da fala', 'Treinamento auditivo central', 'Adaptação a aparelhos auditivos', 'Aumento de foco e concentração']
-                }
-            };
-
-            const serviceModal = document.getElementById('serviceModal');
-            const modalContent = document.getElementById('modalContent');
-            const modalTitle = document.getElementById('modalTitle');
-            const modalDesc = document.getElementById('modalDescription');
-            const modalIcon = document.getElementById('modalIcon');
-            const modalIconContainer = document.getElementById('modalIconContainer');
-            const modalBenefits = document.getElementById('modalBenefits');
-
-            document.querySelectorAll('.bg-white.rounded-3xl.p-8').forEach(card => {
-                const titleEl = card.querySelector('h3');
-                const btnEl = card.querySelector('button');
-                
-                if (titleEl && btnEl && btnEl.textContent.includes('Detalhes')) {
-                    // Mudar o cursor do botão para mostrar que é clicável
-                    btnEl.classList.add('cursor-pointer');
-                    
-                    btnEl.addEventListener('click', () => {
-                        const title = titleEl.textContent.trim();
-                        const data = serviceDetails[title];
-                        if (!data) return;
-
-                        modalTitle.textContent = title;
-                        modalDesc.textContent = data.desc;
-                        modalIcon.className = `ph-fill ${data.icon}`;
-                        modalIconContainer.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-sm border border-charcoal/5 ${data.colorClass}`;
-
-                        modalBenefits.innerHTML = '';
-                        data.benefits.forEach(benefit => {
-                            modalBenefits.innerHTML += `<li class="flex items-start gap-2 text-sm text-charcoal/80"><i class="ph-bold ph-check text-burgundy mt-1 flex-shrink-0"></i> <span>${benefit}</span></li>`;
-                        });
-                        
-                        serviceModal.classList.remove('opacity-0', 'pointer-events-none');
-                        setTimeout(() => {
-                            modalContent.classList.remove('translate-y-8');
-                        }, 10);
-                    });
-                }
-            });
-
-            window.closeModal = function() {
-                modalContent.classList.add('translate-y-8');
-                setTimeout(() => {
-                    serviceModal.classList.add('opacity-0', 'pointer-events-none');
-                }, 300);
-            }
-        });
-    </script>
+    <script type="module" src="./assets/js/main.js" defer></script>
 </body>
 
 </html>

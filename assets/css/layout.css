@@ -1,0 +1,44 @@
+/* layout.css */
+.glass-header {
+    background: rgba(248, 250, 252, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(41, 95, 178, 0.05);
+}
+
+/* Parallax & Beams UI System */
+.grid-line-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--grid-color);
+    z-index: 0;
+}
+
+.grid-line-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--grid-color);
+    z-index: 0;
+}
+
+.beam-h {
+    position: absolute;
+    height: 1px;
+    width: 200px;
+    background: linear-gradient(90deg, transparent, var(--beam-color), transparent);
+    z-index: 10;
+    opacity: 0;
+}
+
+.beam-v {
+    position: absolute;
+    width: 1px;
+    height: 200px;
+    background: linear-gradient(180deg, transparent, var(--beam-color), transparent);
+    z-index: 10;
+    opacity: 0;
+}

@@ -1,0 +1,58 @@
+/* animations.css */
+.hero-word,
+.hero-reveal-el,
+.hero-image {
+    visibility: hidden;
+}
+
+.hero-word {
+    display: inline-block;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+.float-anim {
+    animation: float 8s ease-in-out infinite;
+}
+
+@keyframes pulseWa {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+.animate-pulse-wa {
+    animation: pulseWa 2s infinite;
+}
+
+/* Animações de Scroll */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+
+@keyframes beam-h {
+    0% { left: -200px; opacity: 0; }
+    10%, 90% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+}
+
+@keyframes beam-v {
+    0% { top: -200px; opacity: 0; }
+    10%, 90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
